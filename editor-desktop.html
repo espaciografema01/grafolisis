@@ -626,6 +626,164 @@ firebase.initializeApp(_fbConfig);
 const _auth = firebase.auth();
 const _db   = firebase.firestore();
 </script>
+
+<style id="ui-v2">
+/* ══ Lienzo crema por defecto ══ */
+#cy{background-color:#f3ebdd;background-image:linear-gradient(rgba(139,111,60,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(139,111,60,.075) 1px,transparent 1px)}
+#cy.bg-claro{background-color:#faf8f4;background-image:none}
+
+/* ══ Barra de herramientas compacta (una fila, estilo Word) ══ */
+#toolbar{border-bottom:1px solid #2e2e2e}
+#tb-main{display:flex;align-items:center;flex-wrap:wrap;gap:3px 2px;padding:4px 10px;min-height:40px}
+#tb-main .tb-lbl{display:none}
+#tb-main .tb-grp{flex-direction:row;align-items:center;gap:0}
+#tb-main .tb-grp + .tb-grp{margin-left:5px;padding-left:7px;border-left:1px solid #333}
+#tb-main .tb-row{gap:2px;align-items:center}
+#tb-main .tb-right{margin-left:auto}
+#tb-main .dropdown{display:inline-flex}
+#tb-main button.tbi{width:30px;height:30px;min-width:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:0;gap:0;background:transparent;border:1px solid transparent;border-radius:7px;color:#cfc8b6;box-shadow:none}
+#tb-main button.tbi.dropdown-btn{width:auto;padding:0 6px 0 7px;gap:3px}
+#tb-main button.tbi .arrow{font-size:8px;opacity:.55}
+#tb-main button.tbi svg{width:17px!important;height:17px!important;vertical-align:0!important;flex:none}
+#tb-main button.tbi .tb-om{font-size:16px;font-family:"IM Fell English",serif;line-height:1}
+#tb-main button.tbi:hover:not(:disabled){background:#2c2c2c;border-color:#444;color:#fff}
+#tb-main button.tbi.active{background:#c9a84c;border-color:#c9a84c;color:#1a1a1a}
+#tb-main button.tbi:disabled{opacity:.35;cursor:default}
+#tb-main button.tbp{height:30px;padding:0 12px 0 10px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;background:#c9a84c;color:#1a1a1a;border:1px solid #c9a84c;border-radius:7px}
+#tb-main button.tbp svg{width:15px!important;height:15px!important}
+#tb-main .modo-switch{margin:0 0 0 0}
+#tb-main .modo-switch button{padding:4px 11px;font-size:11px}
+#tb-main #auth-btn{height:30px;padding:0 12px;border-radius:15px;font-size:11px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:4px}
+/* opciones del elemento seleccionado: pastilla flotante (no mueve el lienzo) */
+#tb-ctx{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);max-width:calc(100% - 300px);z-index:210;display:none;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:6px 10px;min-height:0;background:rgba(26,26,26,.97);border:1px solid rgba(201,168,76,.4);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+#tb-ctx.con-sel{display:flex}
+#tb-ctx .tb-grp{flex-direction:row;align-items:center;gap:6px}
+#tb-ctx .tb-lbl{font-size:9px;letter-spacing:.8px;color:#8a8370}
+#tb-ctx button{padding:5px 9px;font-size:11px}
+#tb-hint{display:none!important}
+body.modo-aplicar #tb-main .tb-grp[data-ctx="always"]{display:none}
+#esp-ctx-desk{top:60px}
+/* tooltip propio */
+#tb-tip{position:fixed;z-index:10050;pointer-events:none;background:#111;color:#f0ead8;border:1px solid #3a3a3a;border-radius:8px;padding:6px 10px;box-shadow:0 8px 22px rgba(0,0,0,.4);max-width:260px;opacity:0;transform:translateY(-3px);transition:opacity .12s,transform .12s;font-family:"Inter",sans-serif}
+#tb-tip.on{opacity:1;transform:none}
+#tb-tip b{display:block;font-size:12px;font-weight:600;color:#e5c76b}
+#tb-tip span{display:block;font-size:11px;color:#a8a290;line-height:1.4;margin-top:2px}
+
+/* ══ Minimapa y zoom: más chicos, en la esquina inferior derecha ══ */
+#cy #esp-zoom{right:10px!important;bottom:10px!important;gap:5px}
+#cy #esp-zoom #esp-mini{width:124px;height:auto;border-radius:7px;border:1px solid #b9ad92;background:rgba(243,235,221,.94);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#cy #esp-zoom .fila{padding:2px;border-radius:9px;gap:1px}
+#cy #esp-zoom button{min-width:26px;height:26px;padding:0 5px;font-size:13px;border-radius:6px}
+#cy #esp-zoom .pct{min-width:42px;font-size:10px}
+#grafema-badge-desk{right:auto;left:12px;bottom:12px}
+
+/* ══ Ayuda del lienzo ══ */
+#ayuda-lienzo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9400;align-items:center;justify-content:center}
+#ayuda-lienzo.open{display:flex}
+.ay-box{background:#1a1a1a;border:1px solid #333;border-radius:14px;width:460px;max-width:92vw;padding:22px 26px;box-shadow:0 20px 50px rgba(0,0,0,.5);font-family:"Inter",sans-serif}
+.ay-box h2{font-family:"IM Fell English",serif;color:#c9a84c;font-size:20px;margin-bottom:12px;text-align:center}
+.ay-box ul{list-style:none;padding:0;margin:0 0 16px}
+.ay-box li{color:#bdb6a2;font-size:12px;line-height:1.5;padding:7px 0;border-bottom:1px solid #2a2a2a}
+.ay-box li b{color:#e5c76b}
+.ay-box button{width:100%;background:#c9a84c;color:#1a1a1a;border:none;border-radius:8px;padding:10px;font-weight:700;font-size:12px;cursor:pointer}
+</style>
+
+<style id="explorar-v2">
+/* ══ Explorar — diseño de tres columnas ══ */
+#view-explorar{background:#f1ece1;overflow-y:auto;overflow-x:hidden}
+.ex-shell{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,700px) minmax(260px,340px);gap:28px;justify-content:center;align-items:start;width:100%;max-width:1480px;margin:0 auto;padding:22px 28px 60px;box-sizing:border-box;font-family:"Inter",sans-serif}
+.ex-left,.ex-right{position:sticky;top:18px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin}
+.ex-main{min-width:0}
+.ex-me{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3ddcd;border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:0 1px 2px rgba(60,45,20,.05);transition:box-shadow .15s}
+.ex-me:empty{display:none}
+.ex-me:hover{box-shadow:0 4px 14px rgba(60,45,20,.1)}
+.ex-me b{display:block;font-size:13px;color:#1a1a1a}.ex-me span{font-size:11px;color:#9a8f73}
+.ex-av{width:38px;height:38px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;font-family:"Inter",sans-serif}
+.ex-av.lg{width:44px;height:44px;font-size:17px}
+.ex-nav{background:#fff;border:1px solid #e3ddcd;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 2px rgba(60,45,20,.05)}
+.ex-nav button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;border-radius:10px;padding:10px 12px;font-family:"Inter",sans-serif;font-size:13px;color:#4a4536;cursor:pointer;text-align:left}
+.ex-nav button svg{width:19px;height:19px;color:#9a8f73;flex:none}
+.ex-nav button:hover{background:#f6f2e8}
+.ex-nav button.on{background:#1a1a1a;color:#e5c76b;font-weight:600}
+.ex-nav button.on svg{color:#c9a84c}
+.ex-nav button em{margin-left:auto;background:#c9572c;color:#fff;border-radius:99px;font-style:normal;font-size:10px;padding:1px 7px;font-weight:700}
+.ex-h{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#9a8f73;padding:4px 6px 0;font-weight:600}
+.ex-tags{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #e3ddcd;border-radius:14px;padding:6px;box-shadow:0 1px 2px rgba(60,45,20,.05)}
+.ex-tags .tag-chip-desk{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:none;border-radius:9px;padding:8px 11px;font-size:12px;background:none;color:#5a5340}
+.ex-tags .tag-chip-desk em{font-style:normal;font-size:10px;color:#a69b7e;background:#f1ece1;border-radius:99px;padding:1px 7px}
+.ex-tags .tag-chip-desk:hover{background:#f6f2e8}
+.ex-tags .tag-chip-desk.active{background:#f1e6c6;color:#6b5311;font-weight:600}
+.ex-tags .tag-chip-desk.active em{background:#e4d29a;color:#6b5311}
+.ex-compose{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3ddcd;border-radius:14px;padding:12px 14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(60,45,20,.05)}
+.ex-compose-in{flex:1;text-align:left;background:#f6f2e8;border:1px solid #ece5d3;color:#8b8167;border-radius:99px;padding:11px 18px;font-size:13px;font-family:"Inter",sans-serif;cursor:pointer}
+.ex-compose-in:hover{background:#f0eadb}
+.ex-compose-b{display:flex;align-items:center;gap:7px;background:#c9a84c;color:#1a1a1a;border:none;border-radius:99px;padding:10px 16px;font-weight:700;font-size:12px;cursor:pointer;font-family:"Inter",sans-serif}
+.ex-compose-b svg{width:15px;height:15px}
+.ex-compose-b:hover{background:#b8933e}
+.ex-bar{display:flex;align-items:baseline;gap:12px;margin:2px 4px 12px}
+.ex-bar h2{font-family:"IM Fell English",serif;font-weight:400;font-size:26px;color:#1a1a1a;margin:0}
+.ex-bar span{font-size:12px;color:#9a8f73;flex:1}
+.ex-refresh{background:#fff;border:1px solid #e3ddcd;border-radius:99px;width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;color:#7a705a;cursor:pointer;align-self:center}
+.ex-refresh svg{width:15px;height:15px}.ex-refresh:hover{background:#faf7ef;color:#1a1a1a}
+#view-explorar .feed-tab-content{overflow:visible;flex:none}
+#feed-list-desk{padding:0;overflow:visible;flex:none}
+.px-card{background:#fff;border:1px solid #e3ddcd;border-radius:14px;margin-bottom:16px;overflow:hidden;cursor:pointer;box-shadow:0 1px 2px rgba(60,45,20,.05);transition:box-shadow .18s,transform .18s}
+.px-card:hover{box-shadow:0 8px 24px rgba(60,45,20,.12);transform:translateY(-1px)}
+.px-head{display:flex;align-items:center;gap:11px;padding:14px 18px 4px}
+.px-who b{display:block;font-size:13px;color:#1a1a1a}.px-who span{font-size:11px;color:#9a8f73}
+.px-title{font-family:"IM Fell English",serif;font-weight:400;font-size:21px;color:#1a1a1a;margin:6px 18px 2px;line-height:1.25}
+.px-desc{margin:4px 18px 8px;font-size:13px;line-height:1.55;color:#4a4536;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.px-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 18px 8px}
+.px-tags span{background:#f6efd9;color:#8a6d1c;font-size:11px;border-radius:99px;padding:2px 10px}
+.px-card .feed-aut{margin:0 18px 8px}
+.px-thumb{background:#faf8f4;border-top:1px solid #eee8d8;border-bottom:1px solid #eee8d8;margin-top:6px;display:flex;justify-content:center}
+.px-thumb svg,.px-thumb img{display:block;width:100%;height:auto;max-height:380px}
+.px-stats{display:flex;justify-content:space-between;padding:10px 18px 8px;font-size:12px;color:#8b8167}
+.px-stats svg{color:#c9a84c}
+.px-actions{display:flex;gap:4px;padding:2px 10px 10px;border-top:1px solid #f0ead9;margin:0 8px;padding-top:6px}
+.px-actions button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:none;border-radius:9px;padding:9px 6px;font-family:"Inter",sans-serif;font-size:12px;color:#7a705a;cursor:pointer}
+.px-actions button:hover{background:#f6f2e8;color:#1a1a1a}
+.px-actions button.liked{color:#c9572c}
+.px-card.sk{padding:18px;cursor:default}.px-card.sk:hover{transform:none;box-shadow:0 1px 2px rgba(60,45,20,.05)}
+.sk-l{height:12px;border-radius:6px;background:linear-gradient(90deg,#eee8d8,#f7f3e8,#eee8d8);background-size:200% 100%;animation:skm 1.2s infinite;margin-bottom:10px}
+.sk-l.w40{width:40%}.sk-l.w70{width:70%}
+.sk-box{height:190px;border-radius:10px;background:linear-gradient(90deg,#eee8d8,#f7f3e8,#eee8d8);background-size:200% 100%;animation:skm 1.2s infinite;margin-top:6px}
+@keyframes skm{from{background-position:200% 0}to{background-position:-200% 0}}
+.empty-state-desk{background:#fff;border:1px dashed #d9d1bb;border-radius:14px;padding:44px 20px;text-align:center;color:#8b8167}
+.empty-state-desk svg{width:34px;height:34px;color:#c9a84c;margin-bottom:10px}
+.empty-state-desk .es-title{font-size:14px;color:#4a4536;font-weight:600}.empty-state-desk .es-sub{font-size:12px;margin-top:4px}
+.ex-card{background:#fff;border:1px solid #e3ddcd;border-radius:14px;padding:14px 14px 10px;box-shadow:0 1px 2px rgba(60,45,20,.05)}
+.ex-card h4{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#9a8f73;font-weight:600;margin:0 0 8px 2px}
+.ex-row{display:flex;align-items:center;gap:10px;padding:7px 4px;border-radius:9px}
+.ex-row.clic{cursor:pointer}.ex-row.clic:hover{background:#f6f2e8}
+.ex-row .ex-av{width:32px;height:32px;font-size:13px}
+.ex-row-t{flex:1;min-width:0}.ex-row-t b{display:block;font-size:12px;color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ex-row-t span{font-size:11px;color:#9a8f73}
+.ex-rank{width:22px;height:22px;border-radius:50%;background:#f1e6c6;color:#6b5311;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.ex-follow{background:none;border:1px solid #c9a84c;color:#8a6d1c;border-radius:99px;padding:4px 11px;font-size:11px;cursor:pointer;font-family:"Inter",sans-serif;white-space:nowrap}
+.ex-follow:hover{background:#faf1d6}.ex-follow.on,.ex-follow.active{background:#1a1a1a;border-color:#1a1a1a;color:#c9a84c}
+.ex-empty{font-size:12px;color:#a69b7e;padding:6px 4px 8px}
+.ex-stats{display:flex;justify-content:space-between;text-align:center;padding:2px 2px 6px}
+.ex-stats b{display:block;font-size:20px;color:#c9a84c;font-family:"IM Fell English",serif;font-weight:400}.ex-stats span{font-size:10px;color:#9a8f73;text-transform:uppercase;letter-spacing:.5px}
+.ex-credito{padding-top:8px}
+/* detalle de una publicación */
+#view-explorar #feed-detail-desk{display:none;background:#fff;border:1px solid #e3ddcd;border-radius:14px;padding:22px 26px;box-shadow:0 1px 2px rgba(60,45,20,.05);overflow:visible;flex:none}
+#view-explorar #feed-detail-desk.open{display:flex}
+#view-explorar .detalle-back{background:#f6f2e8;border-radius:99px;padding:7px 14px;font-size:12px;color:#5a5340;margin-bottom:14px}
+#view-explorar .detalle-back:hover{background:#efe8d6}
+#view-explorar .detalle-img{background:#faf8f4;border-radius:10px;overflow:hidden}
+#view-explorar .detalle-img svg,#view-explorar .detalle-img img{display:block;width:100%;height:auto}
+#view-explorar .detalle-titulo{font-size:26px;margin-top:6px}
+#view-explorar .detalle-autor{font-size:12px;margin-bottom:10px}
+#view-explorar .desk-card-actions{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}
+#view-explorar .desk-card-actions button{border:1px solid #e3ddcd;border-radius:99px;padding:7px 14px;font-size:12px;background:#fff}
+#view-explorar .desk-card-actions button:hover{background:#f6f2e8}
+#view-explorar .desk-card-actions button.liked{color:#c9572c;border-color:#efc2b2}
+#avisos-desk{background:#fff;border:1px solid #e3ddcd;border-radius:14px;padding:6px 10px;box-shadow:0 1px 2px rgba(60,45,20,.05)}
+#view-explorar .notif-desk-item{padding:12px 8px;border-radius:9px;font-size:13px}
+#view-explorar .notif-desk-icon{width:30px;height:30px}
+@media(max-width:1180px){.ex-shell{grid-template-columns:minmax(200px,250px) minmax(0,700px)}.ex-right{display:none}}
+@media(max-width:820px){.ex-shell{grid-template-columns:minmax(0,1fr);padding:14px}.ex-left{position:static;max-height:none;flex-direction:row;flex-wrap:wrap}.ex-left .ex-me,.ex-left .ex-h,.ex-left .ex-tags{display:none}.ex-nav{flex-direction:row;flex:1}.ex-nav button span{display:none}}
+</style>
 </head>
 <body>
 <div id="auth-cover"></div>
@@ -814,6 +972,7 @@ const _db   = firebase.firestore();
       <button onclick="closeDD();GrafoPlan.abrirInstitucion()" title="Unirte a una institución con un código, o administrarla" style="width:100%;text-align:left;display:block">Institución…</button>
       <button id="btn-lineas-texto-desk" onclick="alternarLineasTextoDesk()" title="Dibuja en el texto arcos entre los fragmentos que en el grafo están unidos por una línea" style="width:100%;text-align:left;display:block">Líneas entre fragmentos del texto: activadas</button>
       <button id="btn-toggle-recortes-desk" onclick="toggleRecortesFeatureDesk()" title="Activa una pestaña aparte para curar recortes antes de pasarlos al grafo" style="width:100%;text-align:left;display:block">Pestaña Recortes: desactivada</button>
+      <button onclick="closeDD();abrirAyudaLienzoDesk()" title="Atajos y gestos del lienzo" style="width:100%;text-align:left;display:block">? Atajos y ayuda del lienzo</button>
       <button onclick="closeDD();limpiar()" title="Borra todo el lienzo" style="width:100%;text-align:left;display:block;color:#e06060">Vaciar el lienzo…</button>
     </div>
   </div>
@@ -979,14 +1138,6 @@ const _db   = firebase.firestore();
     <div id="fp-lista"></div>
     <button class="bsheet-close" onclick="document.getElementById('fig-picker').classList.remove('open')">Cancelar</button>
   </div>
-</div>
-<div id="help">
-  <b>clic</b> nodo: conectar &nbsp;|&nbsp; <b>2×clic</b> nodo: bucle<br>
-  <b>shift+clic</b> nodo/línea: renombrar<br>
-  <b>Seleccionado</b>: arrastra <b>↻</b> para rotar, esquinas para escalar<br>
-  <b>Vector</b>: arrastra para mover; punto amarillo para curvar<br>
-  <b>Línea Cytoscape</b>: doble clic para curvar (punto amarillo)<br>
-  <b>Barra seleccionada</b>: ▬− / ▬+ en la barra de opciones cambian su grosor &nbsp;|&nbsp; <b>supr</b>: eliminar
 </div>
 </div><!-- /clin-grafo-desk -->
 
@@ -4259,6 +4410,24 @@ if(!intentarRestaurarUltimoDesk()) snapshot();
   </div>
 </div>
 
+<!-- ═══════════ AYUDA DEL LIENZO ═══════════ -->
+<div id="ayuda-lienzo" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="ay-box">
+    <h2>Atajos y ayuda del lienzo</h2>
+    <ul>
+      <li><b>Clic</b> en un nodo: conectar &nbsp;·&nbsp; <b>2×clic</b>: bucle</li>
+      <li><b>Mayús + clic</b> en un nodo o línea: renombrar</li>
+      <li><b>Elemento seleccionado</b>: arrastra <b>↻</b> para rotar y las esquinas para escalar</li>
+      <li><b>Vector</b>: arrastra para mover; el punto amarillo lo curva</li>
+      <li><b>Línea</b>: doble clic para curvarla (punto amarillo)</li>
+      <li><b>Barra seleccionada</b>: ▬− / ▬+ en las opciones cambian su grosor</li>
+      <li><b>Mayús + arrastrar</b> sobre el fondo: seleccionar varios &nbsp;·&nbsp; <b>Ctrl+A</b>: todo</li>
+      <li><b>Supr</b>: eliminar lo seleccionado</li>
+    </ul>
+    <button onclick="document.getElementById('ayuda-lienzo').classList.remove('open')">Entendido</button>
+  </div>
+</div>
+
 <!-- ═══════════ PUBLICAR MODAL ═══════════ -->
 <div id="pub-modal">
   <div class="pub-box">
@@ -4312,28 +4481,48 @@ if(!intentarRestaurarUltimoDesk()) snapshot();
 
 <!-- ═══════════ FEED PANEL ═══════════ -->
 <div id="view-explorar" class="desk-view">
-  <div id="feed-panel-header">
-    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:.85em;height:.85em;vertical-align:-1px"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Explorar</h3>
-    <button onclick="cargarFeedDesktop()" style="background:none;border:none;color:#888;cursor:pointer;font-size:14px" title="Actualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-2px"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></button>
-  </div>
-  <div id="feed-tabs">
-    <button id="ftab-explorar" class="active" onclick="cambiarFeedTabDesk('explorar')">Feed</button>
-    <button id="ftab-avisos" onclick="cambiarFeedTabDesk('avisos')">Avisos <span id="notif-badge-desk" style="display:none;background:#c9572c;color:#fff;border-radius:var(--r-pill);font-size:10px;padding:1px 5px;margin-left:2px"></span></button>
-    <button id="btn-solo-siguiendo-desk" onclick="toggleSoloSiguiendoDesk()" title="Mostrar sólo publicaciones de gente que sigues" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-2px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Sólo siguiendo</button>
-  </div>
-  <div class="desk-view-inner" style="padding-top:16px">
-    <div id="feed-tab-explorar" class="feed-tab-content active">
-      <div id="tag-chips-row-desk" style="display:flex;flex-wrap:wrap;gap:6px;padding:0 2px 12px"></div>
-      <div id="feed-list-desk">
-        <div style="padding:20px;text-align:center;color:#aaa;font-size:12px">Cargando publicaciones de la comunidad…</div>
+  <div class="ex-shell">
+    <!-- Columna izquierda: navegación -->
+    <aside class="ex-left">
+      <div class="ex-me" id="ex-me" onclick="cambiarVistaDesk('perfil')" title="Ver mi perfil"></div>
+      <nav class="ex-nav" aria-label="Explorar">
+        <button id="exn-feed" class="on" onclick="exNavDesk('feed')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button>
+        <button id="exn-siguiendo" onclick="exNavDesk('siguiendo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Siguiendo</span></button>
+        <button id="exn-guardados" onclick="exNavDesk('guardados')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Guardados</span></button>
+        <button id="exn-avisos" onclick="exNavDesk('avisos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Avisos</span><em id="notif-badge-desk" style="display:none"></em></button>
+      </nav>
+      <div class="ex-h">Temas</div>
+      <div id="tag-chips-row-desk" class="ex-tags"></div>
+    </aside>
+
+    <!-- Columna central: feed -->
+    <main class="ex-main">
+      <div class="ex-compose">
+        <div class="ex-av" id="ex-compose-av">?</div>
+        <button class="ex-compose-in" onclick="cambiarVistaDesk('crear')">¿Qué grafo quieres compartir con la comunidad?</button>
+        <button class="ex-compose-b" onclick="cambiarVistaDesk('crear');setTimeout(abrirPublicarDesktop,120)" title="Publicar el grafo que tienes abierto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Publicar</button>
       </div>
-      <div id="feed-detail-desk"></div>
-    </div>
-    <div id="feed-tab-avisos" class="feed-tab-content">
-      <div id="avisos-desk" style="padding:10px">
-        <div style="text-align:center;color:#aaa;font-size:12px;padding:20px">Ingresa para ver tus avisos.</div>
+      <div class="ex-bar">
+        <h2 id="ex-titulo">Inicio</h2>
+        <span id="ex-sub">Lo más reciente de la comunidad</span>
+        <button class="ex-refresh" onclick="cargarFeedDesktop()" title="Actualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
       </div>
-    </div>
+      <div id="feed-tab-explorar" class="feed-tab-content active">
+        <div id="feed-list-desk"></div>
+        <div id="feed-detail-desk"></div>
+      </div>
+      <div id="feed-tab-avisos" class="feed-tab-content">
+        <div id="avisos-desk"></div>
+      </div>
+    </main>
+
+    <!-- Columna derecha: descubrimiento -->
+    <aside class="ex-right">
+      <section class="ex-card"><h4>Autores para seguir</h4><div id="ex-autores"></div></section>
+      <section class="ex-card"><h4>Más valoradas</h4><div id="ex-top"></div></section>
+      <section class="ex-card"><h4>Tu actividad</h4><div id="ex-actividad"></div></section>
+      <div class="grafema-credito-desk ex-credito" onclick="abrirGrafema()"><svg class="gc-eg"><use href="#eg-mark"/></svg><span class="gc-por">Desarrollado por</span><span class="gc-nom">Espacio [G]rafema</span></div>
+    </aside>
   </div>
 </div>
 
@@ -4382,9 +4571,10 @@ function toggleTagPublicarDesk(t){
 function renderTagChipsDesk(){
   var row = document.getElementById('tag-chips-row-desk');
   if(!row) return;
-  var html = '<button class="tag-chip-desk'+(_deskActiveTag===null?' active':'')+'" onclick="setTagFilterDesk(null)">Todas</button>';
+  var html = '<button class="tag-chip-desk'+(_deskActiveTag===null?' active':'')+'" onclick="setTagFilterDesk(null)"><span>Todos los temas</span></button>';
   ETIQUETAS_DISPONIBLES.forEach(function(t){
-    html += '<button class="tag-chip-desk'+(_deskActiveTag===t?' active':'')+'" onclick="setTagFilterDesk('+JSON.stringify(t)+')">'+escapeHTMLDesk(t)+'</button>';
+    var n=(typeof _exTagCuentas!=='undefined'&&_exTagCuentas[t])||0;
+    html += '<button class="tag-chip-desk'+(_deskActiveTag===t?' active':'')+'" onclick="setTagFilterDesk('+JSON.stringify(t).replace(/"/g,'&quot;')+')"><span>'+escapeHTMLDesk(t)+'</span>'+(n?'<em>'+n+'</em>':'')+'</button>';
   });
   row.innerHTML = html;
 }
@@ -4547,56 +4737,111 @@ function cambiarVistaDesk(vista){
   }
 }
 
+var _deskSoloGuardados = false;
+var _exDocs = [];      // últimas publicaciones cargadas (para los paneles laterales)
+var _exTagCuentas = {};
+var _exPaleta = ['#b8863b','#8c4a3b','#4f6b5c','#5a5f8a','#8a5a7a','#3f7580','#a0632f','#6b6b3a'];
+function _exColor(n){ var h=0; String(n||'?').split('').forEach(function(c){ h=(h*31+c.charCodeAt(0))>>>0; }); return _exPaleta[h%_exPaleta.length]; }
+function _exAvatar(nombre,cls){ var ini=(String(nombre||'?').trim().charAt(0)||'?').toUpperCase(); return '<div class="ex-av '+(cls||'')+'" style="background:'+_exColor(nombre)+'">'+escapeHTMLDesk(ini)+'</div>'; }
+var _ICO_LIKE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:1.1em;height:1.1em;vertical-align:-3px"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+var _ICO_LIKE_ON='<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" style="width:1.1em;height:1.1em;vertical-align:-3px"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+var _ICO_FAV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:1.1em;height:1.1em;vertical-align:-3px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+var _ICO_FAV_ON='<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" style="width:1.1em;height:1.1em;vertical-align:-3px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+var _ICO_COM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:1.1em;height:1.1em;vertical-align:-3px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+var _ICO_DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:1.1em;height:1.1em;vertical-align:-3px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+
+function renderMeDesk(){
+  var me=document.getElementById('ex-me'), av=document.getElementById('ex-compose-av'); if(!me) return;
+  if(!_deskUser){ me.innerHTML=''; return; }
+  var nom=_deskUser.displayName||(_deskUser.email||'').split('@')[0]||'Tú';
+  me.innerHTML=_exAvatar(nom,'lg')+'<div><b>'+escapeHTMLDesk(nom)+'</b><span>Ver mi perfil</span></div>';
+  if(av){ av.outerHTML=_exAvatar(nom).replace('class="ex-av ','id="ex-compose-av" class="ex-av '); }
+}
+function exNavDesk(modo){
+  _deskSoloSiguiendo = (modo==='siguiendo'); _deskSoloGuardados = (modo==='guardados');
+  ['feed','siguiendo','guardados','avisos'].forEach(function(m){ var b=document.getElementById('exn-'+m); if(b) b.classList.toggle('on', m===modo); });
+  var T={feed:['Inicio','Lo más reciente de la comunidad'],siguiendo:['Siguiendo','Publicaciones de las personas que sigues'],guardados:['Guardados','Las publicaciones que marcaste con ★'],avisos:['Avisos','Likes y comentarios en tus publicaciones']}[modo];
+  document.getElementById('ex-titulo').textContent=T[0]; document.getElementById('ex-sub').textContent=T[1];
+  if(modo==='avisos'){ cambiarFeedTabDesk('avisos'); return; }
+  cambiarFeedTabDesk('explorar');
+  if(_detalleActualId) cerrarDetalleDesk();
+  cargarFeedDesktop();
+}
+function _skeletonDesk(){ var s=''; for(var i=0;i<3;i++) s+='<div class="px-card sk"><div class="sk-l w40"></div><div class="sk-l w70"></div><div class="sk-box"></div></div>'; return s; }
+function _cardPubDesk(d){
+  var p=d.data(), id=d.id, liked=!!_deskLikes[id], fav=!!_deskFavoritos[id];
+  var ts=p.fecha && p.fecha.toDate ? p.fecha.toDate().getTime() : Date.now();
+  var tags=Array.isArray(p.tags)&&p.tags.length ? '<div class="px-tags">'+p.tags.map(function(t){ return '<span>#'+escapeHTMLDesk(t)+'</span>'; }).join('')+'</div>' : '';
+  var nCom=p.comentarios||0;
+  return '<article class="px-card" onclick="abrirDetalleDesk(\''+id+'\')">'+
+    '<header class="px-head">'+_exAvatar(p.autor)+'<div class="px-who"><b>'+escapeHTMLDesk(p.autor||'Anónimo')+'</b><span>'+tiempoRelDesk(ts)+'</span></div></header>'+
+    '<h3 class="px-title">'+escapeHTMLDesk(p.titulo||'Sin título')+'</h3>'+
+    (p.descripcion?'<p class="px-desc">'+escapeHTMLDesk(p.descripcion)+'</p>':'')+
+    tags+ lineaAutoriaCorta(p)+
+    (p.miniaturaSVG?'<div class="px-thumb">'+p.miniaturaSVG+'</div>':'')+
+    '<footer class="px-actions" onclick="event.stopPropagation()">'+
+      '<button class="'+(liked?'liked':'')+'" onclick="toggleLikeDesk(\''+id+'\',this)" title="Me gusta">'+(liked?_ICO_LIKE_ON:_ICO_LIKE)+' '+(p.likes||0)+'</button>'+
+      '<button onclick="abrirDetalleDesk(\''+id+'\')" title="Ver y comentar">'+_ICO_COM+' Comentar'+(nCom?' · '+nCom:'')+'</button>'+
+      '<button class="'+(fav?'liked':'')+'" onclick="toggleFavoritoDesk(\''+id+'\',this)" title="Guardar en favoritos">'+(fav?_ICO_FAV_ON:_ICO_FAV)+'</button>'+
+      '<button onclick="descargarPubDesk(\''+id+'\','+JSON.stringify(p.titulo||'grafo').replace(/"/g,'&quot;')+')" title="Descargar para abrirlo en el editor">'+_ICO_DL+'</button>'+
+    '</footer></article>';
+}
+function renderLateralesDesk(){
+  var docs=_exDocs, ud=_deskUser;
+  // autores
+  var mapa={}; docs.forEach(function(x){ var p=x.data(); if(!p.autorId) return; var a=mapa[p.autorId]||(mapa[p.autorId]={id:p.autorId,nombre:p.autor||'Anónimo',n:0,likes:0}); a.n++; a.likes+=(p.likes||0); });
+  var autores=Object.keys(mapa).map(function(k){return mapa[k];}).filter(function(a){ return !ud||a.id!==ud.uid; }).sort(function(a,b){ return (_deskSiguiendo[a.id]?1:0)-(_deskSiguiendo[b.id]?1:0) || b.likes-a.likes || b.n-a.n; }).slice(0,5);
+  var ea=document.getElementById('ex-autores');
+  if(ea) ea.innerHTML=autores.length ? autores.map(function(a){
+    var sg=!!_deskSiguiendo[a.id];
+    return '<div class="ex-row">'+_exAvatar(a.nombre)+'<div class="ex-row-t"><b>'+escapeHTMLDesk(a.nombre)+'</b><span>'+a.n+' publicación'+(a.n===1?'':'es')+' · '+a.likes+' ♥</span></div><button class="ex-follow'+(sg?' on':'')+'" onclick="toggleSeguirDesk(\''+a.id+'\','+JSON.stringify(a.nombre).replace(/"/g,'&quot;')+',this)">'+(sg?'✓ Siguiendo':'+ Seguir')+'</button></div>';
+  }).join('') : '<div class="ex-empty">Aún no hay otros autores.</div>';
+  // más valoradas
+  var top=docs.slice().sort(function(a,b){ return (b.data().likes||0)-(a.data().likes||0); }).slice(0,4);
+  var et=document.getElementById('ex-top');
+  if(et) et.innerHTML=top.length ? top.map(function(x,i){ var p=x.data(); return '<div class="ex-row clic" onclick="abrirDetalleDesk(\''+x.id+'\')"><span class="ex-rank">'+(i+1)+'</span><div class="ex-row-t"><b>'+escapeHTMLDesk(p.titulo||'Sin título')+'</b><span>por '+escapeHTMLDesk(p.autor||'Anónimo')+' · '+(p.likes||0)+' ♥</span></div></div>'; }).join('') : '<div class="ex-empty">Sin datos todavía.</div>';
+  // actividad
+  var ea2=document.getElementById('ex-actividad');
+  if(ea2) ea2.innerHTML = ud ? '<div class="ex-stats"><div><b>'+docs.filter(function(x){return x.data().autorId===ud.uid;}).length+'</b><span>Mis publicaciones</span></div><div><b>'+Object.keys(_deskSiguiendo).length+'</b><span>Siguiendo</span></div><div><b>'+Object.keys(_deskFavoritos).length+'</b><span>Guardados</span></div></div>' : '<div class="ex-empty">Ingresa para ver tu actividad.</div>';
+}
 function cargarFeedDesktop(){
-  renderTagChipsDesk();
+  renderMeDesk();
   var list = document.getElementById('feed-list-desk');
-  list.innerHTML = '<div style="padding:20px;text-align:center;color:#aaa;font-size:12px">Cargando…</div>';
-  _db.collection('publicaciones').orderBy('fecha','desc').limit(30).get().then(function(snap){
+  list.innerHTML = _skeletonDesk();
+  _db.collection('publicaciones').orderBy('fecha','desc').limit(60).get().then(function(snap){
+    _exDocs = snap.docs || [];
+    _exTagCuentas = {}; _exDocs.forEach(function(d){ var tg=d.data().tags; if(Array.isArray(tg)) tg.forEach(function(t){ _exTagCuentas[t]=(_exTagCuentas[t]||0)+1; }); });
+    renderTagChipsDesk(); renderLateralesDesk();
     if(snap.empty){
       list.innerHTML = '<div class="empty-state-desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg><div class="es-title">No hay publicaciones todavía</div><div class="es-sub">¡Publica la primera!</div></div>';
       return;
     }
-    var docs = snap.docs;
+    var docs = _exDocs;
     if(_deskSoloSiguiendo) docs = docs.filter(function(d){ return _deskSiguiendo[d.data().autorId]; });
+    if(_deskSoloGuardados) docs = docs.filter(function(d){ return _deskFavoritos[d.id]; });
     if(_deskActiveTag) docs = docs.filter(function(d){ var tg=d.data().tags; return Array.isArray(tg) && tg.indexOf(_deskActiveTag)>=0; });
     if(!docs.length){
-      list.innerHTML = '<div style="padding:20px;text-align:center;color:#aaa;font-size:12px">Ninguna publicación coincide con este filtro.</div>';
+      var msg=_deskSoloSiguiendo?'Aún no sigues a nadie, o no han publicado.':(_deskSoloGuardados?'Todavía no guardaste ninguna publicación.':'Ninguna publicación coincide con este filtro.');
+      list.innerHTML = '<div class="empty-state-desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><div class="es-title">'+msg+'</div></div>';
       return;
     }
-    var html = '';
-    docs.forEach(function(d){
-      var p = d.data();
-      var liked = !!_deskLikes[d.id];
-      var fav = !!_deskFavoritos[d.id];
-      html += '<div class="desk-card" onclick="abrirDetalleDesk(\''+d.id+'\')">'+
-        (p.miniaturaSVG ? '<div style="padding:8px 10px;background:#f5f4f0;border-bottom:1px solid #e7e5df;max-height:80px;overflow:hidden">'+p.miniaturaSVG+'</div>' : '')+
-        '<div class="desk-card-meta">'+
-          '<div class="desk-card-title">'+escapeHTMLDesk(p.titulo||'Sin título')+'</div>'+lineaAutoriaCorta(p)+
-          '<div class="desk-card-author">por '+escapeHTMLDesk(p.autor||'Anónimo')+' · '+tiempoRelDesk(p.fecha && p.fecha.toDate ? p.fecha.toDate().getTime() : Date.now())+
-            (Array.isArray(p.tags)&&p.tags.length ? ' · '+p.tags.map(function(t){return '#'+escapeHTMLDesk(t);}).join(' ') : '')+
-          '</div>'+
-          '<div class="desk-card-actions" onclick="event.stopPropagation()">'+
-            '<button class="'+(liked?'liked':'')+'" onclick="toggleLikeDesk(\''+d.id+'\',this)">'+(liked?'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" style="width:1em;height:1em;vertical-align:-2px"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-2px"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>')+' '+(p.likes||0)+'</button>'+
-            '<button class="'+(fav?'liked':'')+'" onclick="toggleFavoritoDesk(\''+d.id+'\',this)" title="Guardar en favoritos">'+(fav?'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" style="width:1em;height:1em;vertical-align:-2px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-2px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>')+'</button>'+
-            '<button onclick="descargarPubDesk(\''+d.id+'\','+JSON.stringify(p.titulo||'grafo')+')" title="Descargar JSON">↓</button>'+
-          '</div>'+
-        '</div>'+
-      '</div>';
-    });
-    list.innerHTML = html;
+    list.innerHTML = docs.map(_cardPubDesk).join('');
   }).catch(function(e){
-    list.innerHTML = '<div style="padding:20px;text-align:center;color:#e06060;font-size:12px">Error al cargar el feed.<br>Verifica la config de Firebase.</div>';
+    list.innerHTML = '<div class="empty-state-desk"><div class="es-title" style="color:#c0463a">No se pudo cargar el feed</div><div class="es-sub">Revisa tu conexión y vuelve a intentar.</div></div>';
     console.error(e);
   });
 }
 
 // ── Sub-pestañas dentro de Explorar: Feed / Avisos ──
 function cambiarFeedTabDesk(tab){
-  document.getElementById('ftab-explorar').classList.toggle('active', tab==='explorar');
-  document.getElementById('ftab-avisos').classList.toggle('active', tab==='avisos');
   document.getElementById('feed-tab-explorar').classList.toggle('active', tab==='explorar');
   document.getElementById('feed-tab-avisos').classList.toggle('active', tab==='avisos');
-  if(tab==='avisos') renderAvisosDesk();
+  var av=document.getElementById('exn-avisos'); if(av) av.classList.toggle('on', tab==='avisos');
+  if(tab==='avisos'){
+    ['feed','siguiendo','guardados'].forEach(function(m){ var b=document.getElementById('exn-'+m); if(b) b.classList.remove('on'); });
+    document.getElementById('ex-titulo').textContent='Avisos'; document.getElementById('ex-sub').textContent='Likes y comentarios en tus publicaciones';
+    renderAvisosDesk();
+  }
 }
 
 // ── Avisos (notificaciones reales) ──
@@ -4691,7 +4936,7 @@ function abrirAvisoDesk(pubId){
     }
   });
   renderAvisosDesk();
-  cambiarFeedTabDesk('explorar');
+  exNavDesk('feed');
   abrirDetalleDesk(pubId);
 }
 function marcarTodoLeidoDesk(){
@@ -4711,6 +4956,7 @@ function abrirDetalleDesk(pubId){
   _detalleActualId = pubId;
   _detalleActualDataDesk = null;
   document.getElementById('feed-list-desk').style.display = 'none';
+  try{ var cp=document.querySelector('.ex-compose'), br=document.querySelector('.ex-bar'); if(cp) cp.style.display='none'; if(br) br.style.display='none'; document.getElementById('view-explorar').scrollTop=0; }catch(e){}
   var det = document.getElementById('feed-detail-desk');
   det.classList.add('open');
   det.innerHTML = '<div style="padding:20px;text-align:center;color:#aaa;font-size:12px">Cargando…</div>';
@@ -4748,6 +4994,7 @@ function abrirDetalleDesk(pubId){
 }
 function cerrarDetalleDesk(){
   _detalleActualId = null;
+  try{ var cp=document.querySelector('.ex-compose'), br=document.querySelector('.ex-bar'); if(cp) cp.style.display=''; if(br) br.style.display=''; }catch(e){}
   document.getElementById('feed-detail-desk').classList.remove('open');
   document.getElementById('feed-detail-desk').innerHTML = '';
   document.getElementById('feed-list-desk').style.display = '';
@@ -5295,12 +5542,7 @@ function toggleSeguirDesk(userId, nombre, btn){
   if(btn){ btn.textContent = _deskSiguiendo[userId] ? '✓ Siguiendo' : '+ Seguir'; btn.classList.toggle('active', !!_deskSiguiendo[userId]); }
 }
 
-function toggleSoloSiguiendoDesk(){
-  _deskSoloSiguiendo = !_deskSoloSiguiendo;
-  var b = document.getElementById('btn-solo-siguiendo-desk');
-  if(b) b.classList.toggle('active', _deskSoloSiguiendo);
-  cargarFeedDesktop();
-}
+function toggleSoloSiguiendoDesk(){ exNavDesk(_deskSoloSiguiendo ? 'feed' : 'siguiendo'); }
 
 function descargarPubDesk(pubId, titulo){
   _db.collection('publicaciones').doc(pubId).get().then(function(d){
@@ -5502,7 +5744,7 @@ function tiempoRelDesk(ts){
   if(d<3600000) return 'hace '+Math.floor(d/60000)+' min';
   if(d<86400000) return 'hace '+Math.floor(d/3600000)+' h';
   if(d<86400000*7) return 'hace '+Math.floor(d/86400000)+' d';
-  return new Date(ts).toLocaleDateString();
+  return new Date(ts).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
 }
 </script>
 
@@ -9234,5 +9476,75 @@ setAparienciaDesk=function(c,v){ if(c==='brand'&&!GrafoPlan.esSuscriptor()){ Gra
 aplicarAparienciaDesk();
 </script>
 
+
+<script>
+/* ═══ Barra de herramientas compacta: iconos, tooltips propios y opciones flotantes ═══ */
+(function(){
+  var IC={
+    undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+    redo:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
+    barra:'<path d="M4 12h16" stroke-width="3.6"/>',
+    vector:'<line x1="6" y1="18" x2="18" y2="6"/><polyline points="9 6 18 6 18 15"/>',
+    casilla:'<rect x="4" y="6" width="16" height="12" rx="2" stroke-dasharray="3 2.5"/>',
+    texto:'<polyline points="5 7 5 5 19 5 19 7"/><line x1="12" y1="5" x2="12" y2="19"/><line x1="9" y1="19" x2="15" y2="19"/>',
+    grid:'<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>',
+    guias:'<line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="2 2.5"/><rect x="4" y="6" width="5" height="5" rx="1"/><rect x="15" y="13" width="5" height="5" rx="1"/>',
+    continua:'<line x1="4" y1="12" x2="20" y2="12"/>',
+    punteada:'<line x1="4" y1="12" x2="20" y2="12" stroke-dasharray="3 3"/>',
+    una:'<line x1="4" y1="12" x2="19" y2="12"/><polyline points="14 7 19 12 14 17"/>',
+    ambas:'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="9 7 4 12 9 17"/><polyline points="15 7 20 12 15 17"/>',
+    sin:'<circle cx="5" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/><line x1="6.7" y1="12" x2="17.3" y2="12"/>'
+  };
+  var POR_ID={'btn-undo':['undo','Deshacer','Ctrl+Z'],'btn-redo':['redo','Rehacer','Ctrl+Y'],'btn-vec':['vector'],'btn-grid-quick':['grid'],'btn-guias-quick':['guias'],
+    'btn-normal':['continua','Línea continua'],'btn-dashed':['punteada','Línea punteada'],'btn-uni':['una','Flecha en un sentido'],'btn-bi':['ambas','Flecha en ambos sentidos'],'btn-none-desk':['sin','Sin flecha']};
+  var POR_ONCLICK=[[/^addBarra/,'barra'],[/^addCasillaDesk/,'casilla'],[/^addTexto/,'texto']];
+  function svg(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>'; }
+  function etiqueta(b){
+    var t=(b.textContent||'').replace(/[▾▴]/g,'').replace(/\s+/g,' ').trim();
+    t=t.replace(/^[^A-Za-zÁ-úñÑ0-9]+/,'').replace(/^[A-Z]\s+(?=[A-ZÁ-Ú])/,'').trim();
+    return t;
+  }
+  function iniciar(){
+    var main=document.getElementById('tb-main'); if(!main) return;
+    /* el selector de línea/flecha pasa a la fila principal */
+    var al=document.querySelector('#tb-ctx .tb-grp[data-ctx="always"]'), der=main.querySelector('.tb-right');
+    if(al&&der) der.parentNode.insertBefore(al,der);
+    var tip=document.createElement('div'); tip.id='tb-tip'; document.body.appendChild(tip);
+    var botones=[].slice.call(main.querySelectorAll('button')).filter(function(b){
+      return !b.closest('.dropdown-menu,#char-panel,.modo-switch') && b.id!=='auth-btn' && b.type!=='file';
+    });
+    botones.forEach(function(b){
+      var info=POR_ID[b.id], k=info&&info[0];
+      if(!k){ var oc=b.getAttribute('onclick')||''; POR_ONCLICK.forEach(function(r){ if(r[0].test(oc)) k=r[1]; }); }
+      var lbl=(info&&info[1])||etiqueta(b), desc=(info&&info[2])||b.getAttribute('title')||'';
+      if(desc===lbl) desc='';
+      if(k && !b.querySelector('svg')) b.insertAdjacentHTML('afterbegin',svg(k));
+      if(!b.querySelector('svg') && /^Ω/.test((b.textContent||'').trim())){ var ar=b.querySelector('.arrow'); b.innerHTML='<span class="tb-om">Ω</span>'+(ar?ar.outerHTML:''); }
+      b.dataset.tipL=lbl; b.dataset.tipD=desc;
+      if(b.hasAttribute('title')) b.removeAttribute('title');
+      b.setAttribute('aria-label',lbl||'botón');
+      if(/abrirPublicarDesktop/.test(b.getAttribute('onclick')||'')) b.classList.add('tbp'); else b.classList.add('tbi');
+    });
+    var timer=null;
+    function ocultar(){ clearTimeout(timer); tip.classList.remove('on'); }
+    main.addEventListener('mouseover',function(e){
+      var b=e.target.closest('button[data-tip-l]'); if(!b) return;
+      clearTimeout(timer);
+      timer=setTimeout(function(){
+        var l=b.classList.contains('tbp')?'':(etiqueta(b)||b.dataset.tipL);
+        if(b.dataset.tipDyn!=='0' && b.id==='btn-lock-desk') l=etiqueta(b)||b.dataset.tipL;
+        l=l||b.dataset.tipL; if(!l&&!b.dataset.tipD) return;
+        tip.innerHTML='<b>'+l.replace(/</g,'&lt;')+'</b>'+(b.dataset.tipD?'<span>'+b.dataset.tipD.replace(/</g,'&lt;')+'</span>':'');
+        var r=b.getBoundingClientRect(), w=tip.offsetWidth;
+        tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px'; tip.style.top=(r.bottom+8)+'px';
+        tip.classList.add('on');
+      },320);
+    });
+    main.addEventListener('mouseout',ocultar); main.addEventListener('mousedown',ocultar); window.addEventListener('blur',ocultar);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
+})();
+function abrirAyudaLienzoDesk(){ var m=document.getElementById('ayuda-lienzo'); if(m) m.classList.add('open'); }
+</script>
 </body>
 </html>
