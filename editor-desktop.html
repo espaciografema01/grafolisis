@@ -148,6 +148,22 @@ body.vector-mode #cy{cursor:crosshair}
 .auth-submit{width:100%;background:#c9a84c;color:#1a1a1a;border:none;border-radius:var(--r-sm);padding:12px;font-family:"Inter",sans-serif;font-size:12px;font-weight:700;cursor:pointer;margin-top:4px}
 .auth-cancel{width:100%;background:transparent;color:#666;border:none;font-family:"Inter",sans-serif;font-size:11px;padding:9px;margin-top:6px;cursor:pointer}
 .auth-error{color:#e06060;font-size:11px;margin-bottom:8px;text-align:center;min-height:16px}
+/* Pantalla de acceso obligatoria */
+#auth-cover{position:fixed;inset:0;background:#0d0d0d;z-index:8990}
+#auth-cover.off{display:none}
+#auth-modal.gate{background:#0d0d0d;z-index:9500}
+#auth-modal.gate .auth-box{width:380px;max-width:92vw;padding:30px 28px}
+.auth-lead{color:#aaa;font-family:"Inter",sans-serif;font-size:12px;text-align:center;margin:-8px 0 16px}
+.auth-loading{display:none;color:#888;font-family:"Inter",sans-serif;font-size:12px;text-align:center;padding:18px 0}
+#auth-modal.pending .auth-loading{display:block}
+#auth-modal.pending .auth-form{display:none}
+.auth-google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#3c4043;border:1px solid #dadce0;border-radius:var(--r-sm);padding:11px;font-family:"Inter",sans-serif;font-size:13px;font-weight:600;cursor:pointer}
+.auth-google:hover{background:#f7f8f8}
+.auth-google svg{width:18px;height:18px;flex:none}
+.auth-sep{display:flex;align-items:center;gap:10px;color:#666;font-family:"Inter",sans-serif;font-size:10px;margin:14px 0 12px}
+.auth-sep:before,.auth-sep:after{content:"";flex:1;height:1px;background:#333}
+.auth-forgot{width:100%;background:none;border:none;color:#888;font-family:"Inter",sans-serif;font-size:11px;padding:9px;margin-top:4px;cursor:pointer;text-decoration:underline}
+.auth-forgot:hover{color:#c9a84c}
 /* Feed sidebar */
 #feed-panel-header{background:#1a1a1a;padding:14px 20px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #333;flex-shrink:0}
 #feed-panel-header h3{font-family:"IM Fell English",serif;color:#c9a84c;font-size:18px;flex:1}
@@ -612,6 +628,7 @@ const _db   = firebase.firestore();
 </script>
 </head>
 <body>
+<div id="auth-cover"></div>
 <!-- ═══ KIT DE MARCA ═══
  Logos disponibles como símbolos SVG reutilizables (todos con la misma caja 304×280):
    lg-anillo        → logo DENTRO de la app (en su versión crema)
@@ -4215,20 +4232,29 @@ if(!intentarRestaurarUltimoDesk()) snapshot();
 </script>
 
 <!-- ═══════════ AUTH MODAL ═══════════ -->
-<div id="auth-modal">
+<div id="auth-modal" class="open gate pending">
   <div class="auth-box">
     <div class="auth-logo"><svg class=""><use href="#lg-anillo"/></svg></div>
     <h2>Editor Lacan</h2>
-    <div id="auth-error" class="auth-error"></div>
-    <div class="auth-tabs">
-      <button id="at-login" class="active" onclick="setAuthTab('login')">Ingresar</button>
-      <button id="at-signup" onclick="setAuthTab('signup')">Crear cuenta</button>
+    <p class="auth-lead">Inicia sesión o crea tu cuenta para continuar</p>
+    <div class="auth-loading">Cargando…</div>
+    <div class="auth-form">
+      <button type="button" class="auth-google" onclick="entrarConGoogle()">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3.1-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.5 0 11.900-2.100 15.900-5.800l-7.500-5.800c-2.100 1.400-4.800 2.300-8.400 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>
+        Continuar con Google
+      </button>
+      <div class="auth-sep"><span>o con tu email</span></div>
+      <div id="auth-error" class="auth-error"></div>
+      <div class="auth-tabs">
+        <button id="at-login" class="active" onclick="setAuthTab('login')">Ingresar</button>
+        <button id="at-signup" onclick="setAuthTab('signup')">Crear cuenta</button>
+      </div>
+      <input id="auth-name" class="auth-input" type="text" placeholder="Nombre de usuario" autocomplete="nickname" style="display:none">
+      <input id="auth-email" class="auth-input" type="email" placeholder="Email" autocomplete="email">
+      <input id="auth-pass" class="auth-input" type="password" placeholder="Contraseña" autocomplete="current-password">
+      <button class="auth-submit" onclick="enviarAuth()">Ingresar</button>
+      <button type="button" class="auth-forgot" onclick="olvidePassAuth()">¿Olvidaste tu contraseña?</button>
     </div>
-    <input id="auth-name" class="auth-input" type="text" placeholder="Nombre de usuario" style="display:none">
-    <input id="auth-email" class="auth-input" type="email" placeholder="Email">
-    <input id="auth-pass" class="auth-input" type="password" placeholder="Contraseña">
-    <button class="auth-submit" onclick="enviarAuth()">Ingresar</button>
-    <button class="auth-cancel" onclick="cerrarAuthModal()">Cancelar</button>
     <div class="grafema-credito-desk" onclick="abrirGrafema()"><svg class="gc-eg"><use href="#eg-mark"/></svg><span class="gc-por">Desarrollado por</span><span class="gc-nom">Espacio [G]rafema</span></div>
   </div>
 </div>
@@ -4372,6 +4398,14 @@ function setTagFilterDesk(t){
 _auth.onAuthStateChanged(function(user){
   _deskUser = user;
   var btn = document.getElementById('auth-btn');
+  var _am = document.getElementById('auth-modal'), _cv = document.getElementById('auth-cover');
+  _am.classList.remove('pending');
+  if(user){
+    _am.classList.remove('open'); if(_cv) _cv.classList.add('off');
+  } else {
+    _am.classList.add('open','gate'); if(_cv) _cv.classList.remove('off');
+    setTimeout(function(){ var e=document.getElementById('auth-email'); if(e) e.focus(); },100);
+  }
   if(user){
     btn.textContent = user.displayName || user.email.split('@')[0];
     btn.title = 'Ver mi perfil';
@@ -4411,14 +4445,44 @@ var _authModalOpen = false;
 function abrirAuthModal(){
   document.getElementById('auth-modal').classList.add('open');
   document.getElementById('auth-error').textContent = '';
+  document.getElementById('auth-error').style.color = '';
   document.getElementById('auth-email').value = '';
   document.getElementById('auth-pass').value = '';
   document.getElementById('auth-name').value = '';
   setTimeout(function(){ document.getElementById('auth-email').focus(); }, 100);
 }
 function cerrarAuthModal(){
+  if(!_deskUser) return;   /* el acceso es obligatorio: sin sesión la pantalla no se cierra */
   document.getElementById('auth-modal').classList.remove('open');
 }
+function _asegurarUsuarioDocD(u){
+  var ref=_db.collection('usuarios').doc(u.uid);
+  return ref.get().then(function(s){
+    if(s.exists) return;
+    return ref.set({ nombre:u.displayName||(u.email||'usuario').split('@')[0], email:u.email||'', bio:'', creado:firebase.firestore.FieldValue.serverTimestamp() },{merge:true});
+  }).catch(function(){});
+}
+function entrarConGoogle(){
+  var errEl=document.getElementById('auth-error'); errEl.textContent='';
+  var prov=new firebase.auth.GoogleAuthProvider(); prov.setCustomParameters({prompt:'select_account'});
+  _auth.signInWithPopup(prov).then(function(r){ return _asegurarUsuarioDocD(r.user); }).then(function(){ showInd('Sesión iniciada ✓'); })
+  .catch(function(e){
+    var c=e&&e.code;
+    if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){ _auth.signInWithRedirect(prov); return; }
+    if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request') return;
+    var msgs={'auth/unauthorized-domain':'Este dominio no está autorizado en Firebase para entrar con Google.','auth/network-request-failed':'Sin conexión. Revisa tu internet.','auth/account-exists-with-different-credential':'Ese email ya tiene cuenta con contraseña. Ingresa con email.'};
+    errEl.textContent=msgs[c]||('No se pudo entrar con Google ('+(c||e.message)+')');
+  });
+}
+setTimeout(function(){ var m=document.getElementById('auth-modal'); if(m&&m.classList.contains('pending')){ m.classList.remove('pending'); document.getElementById('auth-error').textContent='No se pudo conectar con el servidor. Revisa tu internet y recarga la página.'; } },10000);
+try{ _auth.getRedirectResult().then(function(r){ if(r&&r.user) return _asegurarUsuarioDocD(r.user); }).catch(function(){}); }catch(e){}
+function olvidePassAuth(){
+  var email=document.getElementById('auth-email').value.trim(), errEl=document.getElementById('auth-error');
+  if(!email){ errEl.style.color='#e06060'; errEl.textContent='Escribe tu email arriba y vuelve a pulsar «¿Olvidaste tu contraseña?»'; return; }
+  _auth.sendPasswordResetEmail(email).then(function(){ errEl.style.color='#7bc47f'; errEl.textContent='Te enviamos un correo para restablecer la contraseña.'; })
+  .catch(function(e){ errEl.style.color='#e06060'; errEl.textContent=(e.code==='auth/invalid-email')?'El email no es válido.':(e.code==='auth/user-not-found'?'No existe una cuenta con ese email.':e.message); });
+}
+['auth-email','auth-pass','auth-name'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('keydown',function(ev){ if(ev.key==='Enter') enviarAuth(); }); });
 function setAuthTab(t){
   _authTab = t;
   document.getElementById('at-login').classList.toggle('active', t==='login');
@@ -4450,9 +4514,13 @@ function enviarAuth(){
     cerrarAuthModal();
     showInd('Sesión iniciada ✓');
   }).catch(function(e){
+    errEl.style.color = '';
     var msgs = {
       'auth/email-already-in-use': 'Ese email ya tiene cuenta. Usa "Ingresar".',
       'auth/wrong-password': 'Contraseña incorrecta.',
+      'auth/invalid-credential': 'Email o contraseña incorrectos.',
+      'auth/too-many-requests': 'Demasiados intentos. Espera un momento o restablece tu contraseña.',
+      'auth/network-request-failed': 'Sin conexión. Revisa tu internet.',
       'auth/user-not-found': 'No existe una cuenta con ese email.',
       'auth/invalid-email': 'El email no es válido.',
       'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres.'
@@ -4460,9 +4528,7 @@ function enviarAuth(){
     errEl.textContent = msgs[e.code] || e.message;
   });
 }
-document.getElementById('auth-modal').addEventListener('click', function(e){
-  if(e.target===this) cerrarAuthModal();
-});
+
 document.getElementById('pub-modal').addEventListener('click', function(e){
   if(e.target===this) cerrarPublicarDesktop();
 });
