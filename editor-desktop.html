@@ -8430,7 +8430,7 @@ function abrirPanelFormaNodoDesk(){
 /* Puntas de flecha de tamaño constante en pantalla: el zoom escala el grosor de la línea (v.w), pero la punta
    usa v.hw (grosor de referencia) que solo cambia cuando la persona cambia el grosor. v._wz = último grosor causado por zoom. */
 var _mkSeqD=0;
-function _hwSyncD(v){ var w=v.w||2; if(v._wz!==w){ v.hw=w; v._wz=w; } }
+function _hwSyncD(v){ var w=v.w||2; v.hw=w; v._wz=w; }   /* la punta escala con el grosor, y por tanto con el zoom */
 function _marcaVecDesk(v,col){
   var defs0=vecSVG.querySelector('defs'); if(!defs0) return 'arrowhead';
   var id='ahv'+(v._mid||(v._mid=++_mkSeqD)), hw=v.hw||v.w||2, Wd=8*hw, Hd=6*hw, ns='http://www.w3.org/2000/svg';

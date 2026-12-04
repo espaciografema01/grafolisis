@@ -6426,8 +6426,8 @@ function vecRecortes(v,sw,total){
    pero NO cambia con el zoom (el zoom solo reescala la línea; v._wz recuerda el último grosor causado por zoom). */
 function _swPunta(v){
   var sw=parseFloat((v.el&&v.el.getAttribute('stroke-width'))||v.sw||2.5);
-  if(v._wz===undefined || Math.abs(v._wz-sw)>1e-6){ v.hsw=sw; v._wz=sw; }
-  return v.hsw;
+  v.hsw=sw; v._wz=sw;   /* la punta escala junto con el grosor (y por tanto con el zoom) */
+  return sw;
 }
 function vecTrazo(v){
   var sw=_swPunta(v);
@@ -6886,7 +6886,7 @@ function dibujarEdgeHeads(){
   cy.edges().forEach(function(e){
     var xs=e.data('xp'); if(!Array.isArray(xs)||!xs.length) return;
     var tr=_trazoLinea(e); if(!tr) return;
-    var sw=(parseFloat(e.style('width'))||2), stroke=e.style('line-color')||'#1a1a1a';
+    var sw=(parseFloat(e.style('width'))||2)*z, stroke=e.style('line-color')||'#1a1a1a';
     xs.forEach(function(x){
       var d=Math.max(0,Math.min(1,x.t))*tr.total, i=1; while(i<tr.len.length-1 && tr.len[i]<d) i++;
       var sg=(tr.len[i]-tr.len[i-1])||1, f=(d-tr.len[i-1])/sg, a=tr.pts[i-1], b=tr.pts[i];
@@ -9750,7 +9750,7 @@ function _remapOverlays(a,b){
     if(v.esc){
       v.x1=mx(v.x1); v.y1=my(v.y1); v.x2=mx(v.x2); v.y2=my(v.y2);
       if(v.cps) v.cps.forEach(function(c){ c.d*=k; });
-      // grosor y rayas crecen igual que la geometría; las puntas conservan su tamaño en pantalla
+      // grosor, rayas y puntas crecen igual que la geometría
       _swPunta(v);
       var _sw=parseFloat(v.el.getAttribute('stroke-width'))||2.5, _sn=Math.max(0.3,Math.min(60,_sw*k)); v.el.setAttribute('stroke-width',_sn); v._wz=_sn;
       if(v.dash) v.dash=String(v.dash).split(/\s+/).map(function(n){ return (parseFloat(n)*k).toFixed(2); }).join(' ');
