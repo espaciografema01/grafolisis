@@ -778,6 +778,18 @@ firebase.initializeApp(_fbConfig);
 const _auth = firebase.auth();
 const _db   = firebase.firestore();
 </script>
+<style id="import-css">
+#imp-modal .imp-drop{border:1.5px dashed #555;border-radius:var(--r-md);padding:24px;text-align:center;color:#aaa;font-size:13px;line-height:1.6}
+#imp-modal .imp-opts{display:flex;flex-direction:column;gap:9px;margin:12px 0;font-size:12px;color:#ccc}
+#imp-modal .imp-opts label,#imp-modal .imp-modo label{display:flex;gap:8px;align-items:center}
+#imp-modal .imp-meta{font-size:11px;color:#888;margin:8px 0 4px}
+#imp-modal .imp-warn{font-size:11px;color:#e0a860;margin:6px 0}
+#imp-modal textarea.plain{width:100%;height:150px;background:#0d0d0d;border:1px solid #333;border-radius:var(--r-sm);padding:10px;color:#f0ead8;font:13px Inter,sans-serif;box-sizing:border-box}
+#imp-modal .imp-modo{display:flex;flex-direction:column;gap:9px;font-size:12px;color:#ccc;margin-top:10px}
+#imp-modal .imp-row{display:flex;gap:8px;margin-top:14px}
+#imp-modal .imp-row button{flex:1;padding:14px;border-radius:var(--r-sm);border:none;font-size:13px}
+#imp-modal .imp-cancel{background:#2a2a2a;color:#aaa}#imp-modal .imp-ok{background:#c9a84c;color:#1a1a1a;font-weight:700}
+</style>
 </head>
 <body>
 <!-- ═══ KIT DE MARCA ═══
@@ -843,7 +855,8 @@ const _db   = firebase.firestore();
             
           </div>
           <div id="texto-barra">
-            <button class="bar-btn" id="tb-undo" onclick="textoDeshacer()" disabled><span>↩</span><span class="lbl">Deshacer</span></button>
+            <button class="bar-btn" onclick="abrirImportarDesk()"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><span class="lbl">Importar</span></button>
+                        <button class="bar-btn" id="tb-undo" onclick="textoDeshacer()" disabled><span>↩</span><span class="lbl">Deshacer</span></button>
             <button class="bar-btn" id="tb-redo" onclick="textoRehacer()" disabled><span>↪</span><span class="lbl">Rehacer</span></button>
             <button class="bar-btn sep" onclick="abrirBusqueda()"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><span class="lbl">Buscar</span></button>
             <button class="bar-btn" onclick="abrirVistaTexto()"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span><span class="lbl">Vista</span></button>
@@ -1788,6 +1801,38 @@ const _db   = firebase.firestore();
   </div>
 </div>
 
+<div class="bsheet-overlay" id="imp-modal" onclick="if(event.target===this)cerrarImportarDesk()">
+  <div class="bsheet-box">
+    <div class="bsheet-title">Importar texto</div>
+    <div class="sub" style="color:#888;font-size:11px;text-align:center;margin-bottom:12px;line-height:1.5">Word (.docx), PDF con texto, .txt o .md. El archivo se lee en tu equipo; no se sube a ningún servidor.</div>
+    <div id="imp-paso1">
+      <div class="imp-drop" id="imp-drop" onclick="document.getElementById('imp-file').click()">Toca para elegir un archivo<br>Word, PDF, TXT o MD</div>
+      <input type="file" id="imp-file" accept=".txt,.md,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none" onchange="_impElegido(this.files[0]);this.value=''">
+      <div class="imp-warn" id="imp-estado"></div>
+    </div>
+    <div id="imp-paso2" style="display:none">
+      <div class="imp-meta" id="imp-meta"></div>
+      <textarea class="plain" id="imp-prev" oninput="_impManual()"></textarea>
+      <div class="imp-opts">
+        <label><input type="checkbox" id="imp-o-unir" checked onchange="_impRecalc()"> Unir líneas cortadas dentro de un párrafo (útil en PDF)</label>
+        <label><input type="checkbox" id="imp-o-guion" checked onchange="_impRecalc()"> Reunir palabras partidas con guion al final de línea</label>
+        <label><input type="checkbox" id="imp-o-pag" checked onchange="_impRecalc()"> Quitar números de página sueltos</label>
+        <label><input type="checkbox" id="imp-o-blancos" checked onchange="_impRecalc()"> Reducir líneas en blanco repetidas</label>
+      </div>
+      <div class="imp-warn" id="imp-aviso"></div>
+      <div class="imp-modo">
+        <label><input type="radio" name="imp-modo" value="fin" checked> Añadir al final</label>
+        <label><input type="radio" name="imp-modo" value="cursor"> Insertar en el cursor</label>
+        <label><input type="radio" name="imp-modo" value="reemplazar"> Reemplazar todo el texto</label>
+      </div>
+      <div class="imp-row">
+        <button class="imp-cancel" onclick="cerrarImportarDesk()">Cancelar</button>
+        <button class="imp-ok" onclick="aplicarImportarDesk()">Importar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL: estadísticas del relato (Pestaña 1) -->
 <div id="stats-modal" class="bsheet-overlay">
   <div class="bsheet-box">
@@ -2411,6 +2456,131 @@ function onCorpusInput(){
   programarAutoguardado();
 }
 window.onCorpusInput = onCorpusInput;
+/* ===== Importar texto (TXT / MD / DOCX / PDF) ===== */
+var _impCrudo='', _impNombre='', _impManualEd=false, _impCursor=null, _impLibs={};
+function _impCargarScript(src){
+  return new Promise(function(ok,ko){ var sc=document.createElement('script'); sc.src=src; sc.onload=ok; sc.onerror=function(){ko(new Error('No se pudo cargar '+src));}; document.head.appendChild(sc); });
+}
+function _impEstado(m){ var e=document.getElementById('imp-estado'); if(e) e.textContent=m||''; }
+function abrirImportarDesk(){
+  var ta=document.getElementById('texto-corpus');
+  _impCursor = ta ? ta.selectionStart : null;
+  document.getElementById('imp-paso1').style.display='';
+  document.getElementById('imp-paso2').style.display='none';
+  _impEstado('');
+  document.getElementById('imp-modal').classList.add('open');
+}
+function cerrarImportarDesk(){ document.getElementById('imp-modal').classList.remove('open'); }
+async function _impElegido(f){
+  if(!f) return;
+  _impEstado('Leyendo «'+f.name+'»…');
+  try{
+    var ext=(f.name.split('.').pop()||'').toLowerCase(), t='';
+    if(ext==='txt'||ext==='md'||ext==='text') t=await _impLeerTxt(f);
+    else if(ext==='docx') t=await _impLeerDocx(f);
+    else if(ext==='pdf') t=await _impLeerPdf(f);
+    else if(ext==='doc') throw new Error('El formato .doc antiguo no es compatible. Guárdalo como .docx desde Word.');
+    else throw new Error('Formato no compatible (usa .docx, .pdf, .txt o .md).');
+    if(!t.trim()) throw new Error(ext==='pdf'?'Este PDF no tiene texto seleccionable (probablemente es un escaneo). Necesitaría OCR.':'El archivo no contiene texto.');
+    _impCrudo=t; _impNombre=f.name; _impManualEd=false;
+    document.getElementById('imp-paso1').style.display='none';
+    document.getElementById('imp-paso2').style.display='';
+    document.getElementById('imp-o-unir').checked=(ext==='pdf');
+    document.getElementById('imp-o-guion').checked=(ext==='pdf');
+    document.getElementById('imp-o-pag').checked=(ext==='pdf');
+    _impRecalc();
+  }catch(err){ _impEstado('⚠ '+(err&&err.message||err)); }
+}
+function _impLeerTxt(f){
+  return f.arrayBuffer().then(function(b){
+    var u=new Uint8Array(b);
+    try{ return new TextDecoder('utf-8',{fatal:true}).decode(u).replace(/^﻿/,''); }
+    catch(e){ return new TextDecoder('windows-1252').decode(u); }
+  });
+}
+async function _impLeerDocx(f){
+  if(!window.JSZip) await _impCargarScript('lib/jszip.min.js');
+  var zip=await JSZip.loadAsync(await f.arrayBuffer());
+  var fx=zip.file('word/document.xml'); if(!fx) throw new Error('No parece un .docx válido.');
+  var xml=new DOMParser().parseFromString(await fx.async('string'),'application/xml');
+  var W='http://schemas.openxmlformats.org/wordprocessingml/2006/main', out=[];
+  var ps=xml.getElementsByTagNameNS(W,'p');
+  for(var i=0;i<ps.length;i++){
+    var line='', walker=ps[i].getElementsByTagName('*');
+    for(var j=0;j<walker.length;j++){
+      var n=walker[j], nm=n.localName;
+      if(nm==='t') line+=n.textContent;
+      else if(nm==='tab') line+='\t';
+      else if(nm==='br'||nm==='cr') line+='\n';
+    }
+    if(line.trim()) out.push(line);
+  }
+  return out.join('\n\n');
+}
+async function _impLeerPdf(f){
+  if(!_impLibs.pdf){
+    try{ _impLibs.pdf=await import('./lib/pdf.min.mjs'); }
+    catch(e){ throw new Error('Para leer PDF abre la app desde un servidor web (no como archivo local).'); }
+    _impLibs.pdf.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',location.href).href;
+  }
+  var doc=await _impLibs.pdf.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise, pages=[];
+  for(var p=1;p<=doc.numPages;p++){
+    _impEstado('Leyendo página '+p+' de '+doc.numPages+'…');
+    var tc=await (await doc.getPage(p)).getTextContent(), items=tc.items.filter(function(it){return it.str!==undefined&&it.transform;});
+    var lines=[], cur=null;
+    items.forEach(function(it){
+      var y=it.transform[5], h=Math.abs(it.transform[3])||it.height||10;
+      if(!cur||Math.abs(y-cur.y)>h*0.5){ cur={y:y,h:h,s:'',xe:null}; lines.push(cur); }
+      if(cur.xe!==null && it.transform[4]-cur.xe>h*0.15 && !/\s$/.test(cur.s) && !/^\s/.test(it.str)) cur.s+=' ';
+      cur.s+=it.str; cur.xe=it.transform[4]+(it.width||0);
+      if(it.hasEOL){ cur=null; }
+    });
+    var txt='', prev=null;
+    lines.forEach(function(l){
+      var s=l.s.replace(/\s+$/,''); if(!s.trim()) return;
+      if(prev){ txt+= (prev.y-l.y)>prev.h*1.7 ? '\n\n' : '\n'; }
+      txt+=s; prev=l;
+    });
+    pages.push(txt);
+  }
+  return pages.join('\n\n');
+}
+function _impLimpiar(t){
+  t=t.replace(/\r\n?/g,'\n').replace(/ /g,' ').replace(/[ \t]+\n/g,'\n');
+  if(document.getElementById('imp-o-pag').checked) t=t.replace(/^\s*(?:[-–— ]*\d{1,4}[-–— ]*|p[aá]g(?:ina|\.)?\s*\d+(?:\s*(?:de|\/)\s*\d+)?)\s*$/gim,'');
+  if(document.getElementById('imp-o-guion').checked) t=t.replace(/([A-Za-zÁÉÍÓÚÜÑáéíóúüñ])-\n(?=[a-záéíóúüñ])/g,'$1');
+  if(document.getElementById('imp-o-unir').checked) t=t.replace(/([^\n])\n(?!\n)/g,function(m,c){return c+' ';}).replace(/ {2,}/g,' ');
+  if(document.getElementById('imp-o-blancos').checked) t=t.replace(/\n{3,}/g,'\n\n');
+  return t.trim();
+}
+function _impRecalc(){
+  if(_impManualEd && !confirm('Se descartarán tus ediciones manuales de la vista previa. ¿Continuar?')){ return; }
+  _impManualEd=false;
+  document.getElementById('imp-prev').value=_impLimpiar(_impCrudo);
+  _impInfo();
+}
+function _impManual(){ _impManualEd=true; _impInfo(); }
+function _impInfo(){
+  var t=document.getElementById('imp-prev').value, pal=(t.match(/\S+/g)||[]).length;
+  document.getElementById('imp-meta').textContent='«'+_impNombre+'» · '+t.length.toLocaleString('es-CL')+' caracteres · '+pal.toLocaleString('es-CL')+' palabras · puedes editar la vista previa';
+  document.getElementById('imp-aviso').textContent = t.length>200000 ? '⚠ Texto muy largo: el editor puede ponerse lento. Considera importar sólo el fragmento que vas a trabajar.' : '';
+}
+function aplicarImportarDesk(){
+  var nuevo=document.getElementById('imp-prev').value; if(!nuevo.trim()){ showInd('No hay texto para importar'); return; }
+  var modo=(document.querySelector('input[name="imp-modo"]:checked')||{}).value||'fin', ant=corpusTexto||'', res;
+  if(modo==='reemplazar'){
+    if(ant.trim() && !confirm('Se reemplazará el texto actual y se perderán sus resaltados y vínculos con nodos. ¿Continuar?')) return;
+    res=nuevo; resaltados=[]; vinculos=[];
+  }else{
+    var pos= modo==='cursor' && _impCursor!==null ? Math.min(_impCursor,ant.length) : ant.length;
+    var pre= pos>0 && ant.charAt(pos-1)!=='\n' ? '\n\n' : '', post= pos<ant.length && ant.charAt(pos)!=='\n' ? '\n\n' : '';
+    res=ant.slice(0,pos)+pre+nuevo+post+ant.slice(pos);
+  }
+  cerrarImportarDesk();
+  var ta=document.getElementById('texto-corpus'); ta.value=res; onCorpusInput();
+  showInd('Texto importado ✓');
+}
+window.abrirImportarDesk=abrirImportarDesk; window.cerrarImportarDesk=cerrarImportarDesk; window._impElegido=_impElegido; window._impRecalc=_impRecalc; window._impManual=_impManual; window.aplicarImportarDesk=aplicarImportarDesk;
 
 // ── Historial propio de la pestaña Texto (texto, resaltados y vínculos) ──
 var _tH=[], _tI=-1, _tTimer=null, _tAplicando=false;
