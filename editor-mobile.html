@@ -790,8 +790,118 @@ const _db   = firebase.firestore();
 #imp-modal .imp-row button{flex:1;padding:14px;border-radius:var(--r-sm);border:none;font-size:13px}
 #imp-modal .imp-cancel{background:#2a2a2a;color:#aaa}#imp-modal .imp-ok{background:#c9a84c;color:#1a1a1a;font-weight:700}
 </style>
+<style id="a11y-base">
+:focus-visible{outline:2px solid #c9a84c;outline-offset:2px}
+button:focus:not(:focus-visible),[role=button]:focus:not(:focus-visible){outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<style id="ui-core-css">
+:root{--uic-bg:#1c1b19;--uic-bd:#3a372f;--uic-tx:#f0ead8;--uic-mut:#9a9486;--uic-ac:#c9a84c;--uic-red:#d9604c}
+#uic-toasts{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:100000;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:min(92vw,520px)}
+.uic-toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:#24221e;color:var(--uic-tx);border:1px solid var(--uic-bd);border-left:3px solid var(--uic-ac);border-radius:10px;padding:11px 14px;font:13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45);animation:uicIn .18s ease-out}
+.uic-toast.error{border-left-color:var(--uic-red)}.uic-toast.ok{border-left-color:#6fbf73}
+.uic-toast .uic-msg{flex:1;white-space:pre-line;word-break:break-word}
+.uic-toast button{background:none;border:0;color:var(--uic-ac);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;padding:6px 8px;border-radius:6px;min-height:32px}
+.uic-toast button:hover,.uic-toast button:focus-visible{background:rgba(201,168,76,.15)}
+.uic-toast .uic-x{color:var(--uic-mut);font-weight:400;padding:6px 8px}
+@keyframes uicIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#uic-ov{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:18px;font-family:Inter,system-ui,sans-serif}
+#uic-ov.on{display:flex}
+#uic-box{background:var(--uic-bg);border:1px solid var(--uic-bd);border-radius:14px;width:min(420px,100%);padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6);color:var(--uic-tx);animation:uicIn .16s ease-out}
+#uic-t{font:600 16px 'IM Fell English',Georgia,serif;color:var(--uic-ac);margin:0 0 10px}
+#uic-m{font-size:13.5px;line-height:1.55;color:#d8d2c0;white-space:pre-line;margin:0}
+#uic-in{display:none;width:100%;margin-top:12px;box-sizing:border-box;background:#0f0e0c;border:1px solid var(--uic-bd);border-radius:8px;padding:11px 12px;color:var(--uic-tx);font:14px Inter,system-ui,sans-serif;outline:none}
+#uic-in:focus{border-color:var(--uic-ac);box-shadow:0 0 0 3px rgba(201,168,76,.2)}
+#uic-b{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+#uic-b button{min-height:42px;padding:0 18px;border-radius:9px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;border:1px solid var(--uic-bd);background:#2b2923;color:#cfc8b4}
+#uic-b button:focus-visible{outline:2px solid var(--uic-ac);outline-offset:2px}
+#uic-b #uic-ok{background:var(--uic-ac);border-color:var(--uic-ac);color:#1a1810}
+#uic-b #uic-ok.danger{background:var(--uic-red);border-color:var(--uic-red);color:#fff}
+.uic-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:520px){#uic-ov{align-items:flex-end;padding:0}#uic-box{width:100%;border-radius:16px 16px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}#uic-b button{flex:1}}
+@media (max-width:520px){#uic-toasts{bottom:calc(150px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.uic-toast,#uic-box{animation:none}}
+</style>
+<script id="a11y-js">
+(function(){
+  function fix(root){
+    try{
+      (root.querySelectorAll?root:document).querySelectorAll('button[title]:not([aria-label]),a[title]:not([aria-label]),[role=button][title]:not([aria-label])').forEach(function(b){ if(!(b.textContent||'').trim()||(b.textContent||'').trim().length<3) b.setAttribute('aria-label',b.getAttribute('title')); });
+      (root.querySelectorAll?root:document).querySelectorAll('input:not([aria-label]):not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea:not([aria-label]),select:not([aria-label])').forEach(function(i){ var l=i.getAttribute('placeholder')||i.getAttribute('title'); if(l&&!i.id||l&&!document.querySelector('label[for="'+i.id+'"]')) i.setAttribute('aria-label',l); });
+    }catch(e){}
+  }
+  document.addEventListener('DOMContentLoaded',function(){ fix(document); var t; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(function(){fix(document);},250); }).observe(document.body,{childList:true,subtree:true}); });
+})();
+</script>
+<script id="ui-core-js">
+(function(){
+  var nativeConfirm=window.confirm, nativePrompt=window.prompt, cola=[], activo=null, previo=null;
+  function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;return e;}
+  function raiz(){
+    var r=document.getElementById('uic-toasts');
+    if(!r){ r=el('div',{id:'uic-toasts','aria-live':'polite','aria-atomic':'false',role:'status'}); document.body.appendChild(r); }
+    return r;
+  }
+  function uiToast(msg,o){
+    o=o||{}; msg=String(msg==null?'':msg);
+    var tipo=o.tipo||(/^(error|no se pudo|no se puede|fall[oó])|error:/i.test(msg)?'error':'info');
+    var t=el('div',{'class':'uic-toast '+tipo}); t.appendChild(el('span',{'class':'uic-msg'},msg));
+    var ms=o.ms||(o.accion?7000:(tipo==='error'?6500:3200)), tm;
+    function cerrar(){ clearTimeout(tm); if(t.parentNode) t.parentNode.removeChild(t); }
+    if(o.accion){ var b=el('button',{type:'button'},o.accion.texto||'Deshacer'); b.onclick=function(){ cerrar(); try{o.accion.fn();}catch(e){console.error(e);} }; t.appendChild(b); }
+    var x=el('button',{type:'button','class':'uic-x','aria-label':'Cerrar aviso'},'✕'); x.onclick=cerrar; t.appendChild(x);
+    var r=raiz(); r.appendChild(t); while(r.children.length>3) r.removeChild(r.firstChild);
+    tm=setTimeout(cerrar,ms); t.addEventListener('mouseenter',function(){clearTimeout(tm);}); t.addEventListener('mouseleave',function(){tm=setTimeout(cerrar,2500);});
+    return cerrar;
+  }
+  function overlay(){
+    var ov=document.getElementById('uic-ov'); if(ov) return ov;
+    ov=el('div',{id:'uic-ov'});
+    var box=el('div',{id:'uic-box',role:'dialog','aria-modal':'true','aria-labelledby':'uic-t','aria-describedby':'uic-m'});
+    box.appendChild(el('h2',{id:'uic-t'})); box.appendChild(el('p',{id:'uic-m'}));
+    box.appendChild(el('input',{id:'uic-in',autocomplete:'off',spellcheck:'false'}));
+    var b=el('div',{id:'uic-b'}); b.appendChild(el('button',{type:'button',id:'uic-no'},'Cancelar')); b.appendChild(el('button',{type:'button',id:'uic-ok'},'Aceptar'));
+    box.appendChild(b); ov.appendChild(box); document.body.appendChild(ov); return ov;
+  }
+  function siguiente(){
+    if(activo||!cola.length) return; activo=cola.shift();
+    var d=activo, ov=overlay(), inp=document.getElementById('uic-in'), ok=document.getElementById('uic-ok'), no=document.getElementById('uic-no');
+    previo=document.activeElement;
+    document.getElementById('uic-t').textContent=d.titulo; document.getElementById('uic-m').textContent=d.msg;
+    ok.textContent=d.si; no.textContent=d.no; ok.className=d.peligro?'danger':''; no.style.display=d.soloOk?'none':'';
+    inp.style.display=d.input?'block':'none'; if(d.input){ inp.type=d.password?'password':'text'; inp.value=d.valor||''; inp.setAttribute('aria-label',d.msg.split('\n')[0]); }
+    ov.classList.add('on');
+    function fin(v){ ov.classList.remove('on'); document.removeEventListener('keydown',tecla,true); ok.onclick=no.onclick=null; ov.onmousedown=null; var f=d.fin; activo=null; try{ if(previo&&previo.focus) previo.focus(); }catch(e){} f(v); setTimeout(siguiente,0); }
+    function tecla(e){
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); fin(d.input?null:false); }
+      else if(e.key==='Enter' && (d.input? e.target===inp : (e.target===document.body||e.target===ok||e.target===ov))){ e.preventDefault(); e.stopPropagation(); fin(d.input?inp.value:true); }
+      else if(e.key==='Tab'){ var f=[].slice.call(ov.querySelectorAll('button,input')).filter(function(n){return n.offsetParent!==null;}); if(!f.length) return; var i=f.indexOf(document.activeElement); e.preventDefault(); f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus(); }
+    }
+    document.addEventListener('keydown',tecla,true);
+    ok.onclick=function(){ fin(d.input?inp.value:true); }; no.onclick=function(){ fin(d.input?null:false); };
+    ov.onmousedown=function(e){ if(e.target===ov) fin(d.input?null:false); };
+    setTimeout(function(){ (d.input?inp:(d.peligro?no:ok)).focus(); if(d.input) inp.select(); },30);
+  }
+  function uiConfirm(msg,o){
+    o=o||{}; msg=String(msg==null?'':msg);
+    var peligro=o.peligro!=null?o.peligro:/borrar|eliminar|quitar|PERMANENTE|perder/i.test(msg);
+    return new Promise(function(res){ cola.push({msg:msg,titulo:o.titulo||(peligro?'Confirma esta acción':'Confirmar'),si:o.si||(/borrar|eliminar/i.test(msg)?'Eliminar':'Continuar'),no:o.no||'Cancelar',peligro:peligro,fin:res}); siguiente(); });
+  }
+  function uiPrompt(msg,valor,o){
+    o=o||{}; msg=String(msg==null?'':msg);
+    return new Promise(function(res){ cola.push({msg:msg,titulo:o.titulo||'Escribe un valor',si:o.si||'Aceptar',no:'Cancelar',input:true,valor:valor==null?'':String(valor),password:o.password!=null?o.password:/contrase[ñn]a/i.test(msg),fin:res}); siguiente(); });
+  }
+  function uiAviso(msg,o){ o=o||{}; return new Promise(function(res){ cola.push({msg:String(msg),titulo:o.titulo||'Aviso',si:'Entendido',no:'',soloOk:true,fin:res}); siguiente(); }); }
+  window.uiToast=uiToast; window.uiConfirm=uiConfirm; window.uiPrompt=uiPrompt; window.uiAviso=uiAviso;
+  window.uiDeshacer=function(msg,fn){ return uiToast(msg,{accion:{texto:'Deshacer',fn:fn}}); };
+  window.alert=function(m){ uiToast(m); };
+  window.confirm=function(m){ console.warn('confirm() síncrono sin migrar:',m); return nativeConfirm.call(window,m); };
+  window.prompt=function(m,v){ console.warn('prompt() síncrono sin migrar:',m); return nativePrompt.call(window,m,v); };
+})();
+</script>
+
 <!-- ═══ KIT DE MARCA ═══
  Logos disponibles como símbolos SVG reutilizables (todos con la misma caja 304×280):
    lg-anillo        → logo DENTRO de la app (en su versión crema)
@@ -1333,7 +1443,7 @@ const _db   = firebase.firestore();
       </button>
       <button onclick="confirmarImagen('fondo')" style="background:#252525;border:1px solid #3a3a3a;color:#f0ead8;padding:14px;border-radius:var(--r-sm);font-family:Inter,sans-serif;font-size:13px;cursor:pointer;text-align:left">
         <b style="color:#c9a84c">▭ Fondo</b><br>
-        <span style="font-size:11px;color:#888">Detrás de todo, fija al canvas</span>
+        <span style="font-size:11px;color:#888">Detrás de todo, fija al lienzo</span>
       </button>
     </div>
     <button onclick="cancelarImagen()" style="width:100%;background:transparent;color:#888;border:none;font-family:Inter,sans-serif;font-size:11px;padding:8px;cursor:pointer">Cancelar</button>
@@ -2553,8 +2663,8 @@ function _impLimpiar(t){
   if(document.getElementById('imp-o-blancos').checked) t=t.replace(/\n{3,}/g,'\n\n');
   return t.trim();
 }
-function _impRecalc(){
-  if(_impManualEd && !confirm('Se descartarán tus ediciones manuales de la vista previa. ¿Continuar?')){ return; }
+async function _impRecalc(){
+  if(_impManualEd && !(await uiConfirm('Se descartarán tus ediciones manuales de la vista previa. ¿Continuar?'))){ return; }
   _impManualEd=false;
   document.getElementById('imp-prev').value=_impLimpiar(_impCrudo);
   _impInfo();
@@ -2565,11 +2675,11 @@ function _impInfo(){
   document.getElementById('imp-meta').textContent='«'+_impNombre+'» · '+t.length.toLocaleString('es-CL')+' caracteres · '+pal.toLocaleString('es-CL')+' palabras · puedes editar la vista previa';
   document.getElementById('imp-aviso').textContent = t.length>200000 ? '⚠ Texto muy largo: el editor puede ponerse lento. Considera importar sólo el fragmento que vas a trabajar.' : '';
 }
-function aplicarImportarDesk(){
+async function aplicarImportarDesk(){
   var nuevo=document.getElementById('imp-prev').value; if(!nuevo.trim()){ showInd('No hay texto para importar'); return; }
   var modo=(document.querySelector('input[name="imp-modo"]:checked')||{}).value||'fin', ant=corpusTexto||'', res;
   if(modo==='reemplazar'){
-    if(ant.trim() && !confirm('Se reemplazará el texto actual y se perderán sus resaltados y vínculos con nodos. ¿Continuar?')) return;
+    if(ant.trim() && !(await uiConfirm('Se reemplazará el texto actual y se perderán sus resaltados y vínculos con nodos. ¿Continuar?'))) return;
     res=nuevo; resaltados=[]; vinculos=[];
   }else{
     var pos= modo==='cursor' && _impCursor!==null ? Math.min(_impCursor,ant.length) : ant.length;
@@ -3884,18 +3994,18 @@ function bibArchivoMob(ev){
   var f=ev.target.files&&ev.target.files[0]; ev.target.value='';
   if(!f||!_uidBib()) return;
   var tipo=_bib.tipo, info=BIB_INFO[tipo];
-  _reducirImagenMob(f, function(url){
+  _reducirImagenMob(f, async function(url){
     if(!url){ showInd('No se pudo procesar la imagen (¿muy pesada?)'); return; }
     var sug=(f.name||'Imagen').replace(/\.[^.]+$/,'');
-    var nombre=prompt('Nombre de la imagen:', sug); if(nombre===null) return;
+    var nombre=(await uiPrompt('Nombre de la imagen:', sug)); if(nombre===null) return;
     _db.collection('usuarios').doc(_uidBib()).collection(info.col).add({titulo:(nombre.trim()||sug), dataURL:url, fecha:firebase.firestore.FieldValue.serverTimestamp()})
     .then(function(){ showInd('Guardada en tu biblioteca'); if(_bib.tipo===tipo) abrirBibliotecaMob(tipo); })
     .catch(function(e){ console.warn(e); showInd('No se pudo guardar la imagen'); });
   });
 }
-function bibBorrarMob(i){
+async function bibBorrarMob(i){
   var it=_bib.lista[i]; if(!it||!it.propio||!_uidBib()) return;
-  if(!confirm('¿Borrar «'+it.titulo+'» de tu biblioteca?')) return;
+  if(!(await uiConfirm('¿Borrar «'+it.titulo+'» de tu biblioteca?'))) return;
   var tipo=_bib.tipo;
   _db.collection('usuarios').doc(_uidBib()).collection(BIB_INFO[tipo].col).doc(it.id).delete()
   .then(function(){ if(_bib.tipo===tipo) abrirBibliotecaMob(tipo); })
@@ -4207,25 +4317,7 @@ function ejecutarNuevoGrafo(){
 
 // Reemplazo de window.confirm() — modal HTML propio
 function confirmarUI(titulo, mensaje, onYes, onNo){
-  var modal = document.getElementById('confirm-generic-modal');
-  if(!modal){
-    // Fallback al confirm del navegador si el modal no está disponible
-    if(window.confirm(titulo+'\n\n'+mensaje)) onYes && onYes();
-    else onNo && onNo();
-    return;
-  }
-  document.getElementById('confirm-generic-title').textContent = titulo;
-  document.getElementById('confirm-generic-msg').textContent = mensaje;
-  modal.style.display = 'flex';
-  var btnYes = document.getElementById('confirm-generic-yes');
-  var btnNo = document.getElementById('confirm-generic-no');
-  function cleanup(){
-    modal.style.display = 'none';
-    btnYes.onclick = null;
-    btnNo.onclick = null;
-  }
-  btnYes.onclick = function(){ cleanup(); onYes && onYes(); };
-  btnNo.onclick = function(){ cleanup(); onNo && onNo(); };
+  uiConfirm(mensaje,{titulo:titulo}).then(function(ok){ if(ok){ onYes && onYes(); } else { onNo && onNo(); } });
 }
 window.confirmarUI = confirmarUI;
 
@@ -4815,6 +4907,18 @@ function eliminarSeleccionado(){
     selVec=null; actualizarBarraContexto(); snapshot();
   }
 }
+/* Aviso visible con Deshacer tras eliminar */
+(function(){
+  var orig=eliminarSeleccionado;
+  function contar(){ var n=0; try{ n+=cy.elements().length; }catch(e){} try{ n+=vectors.length; }catch(e){} try{ n+=textos.length; }catch(e){} try{ n+=(window.imagenes||[]).length; }catch(e){} return n; }
+  eliminarSeleccionado=function(){
+    var n0=contar(), r=orig.apply(this,arguments);
+    setTimeout(function(){ var n1=contar(); if(n1<n0) uiDeshacer(n0-n1===1?'Elemento eliminado':(n0-n1)+' elementos eliminados',function(){ try{ undo(); }catch(e){} }); },80);
+    return r;
+  };
+  window.eliminarSeleccionado=eliminarSeleccionado;
+})();
+
 
 // ── TAMAÑO ────────────────────────────────────
 function resizeSelected(delta){
@@ -5327,8 +5431,8 @@ function _actualizarBarraContextoOrig(){
   } else if(selLoop){
     // ── Bucle SVG seleccionado ──
     row2.appendChild(mkLbl('Bucle:'));
-    row2.appendChild(mkBtn('Aa','Etiqueta',function(){
-      var nuevo = prompt('Etiqueta del bucle:', selLoop.label||'');
+    row2.appendChild(mkBtn('Aa','Etiqueta',async function(){
+      var nuevo = (await uiPrompt('Etiqueta del bucle:', selLoop.label||''));
       if(nuevo===null) return;
       selLoop.label = nuevo;
       redibujarLoop(selLoop);
@@ -10041,12 +10145,12 @@ function abrirImagenInput(){
 window.abrirImagenInput = abrirImagenInput;
 
 function instalarListenerImagen(inp){
-  inp.addEventListener('change', function(e){
+  inp.addEventListener('change', async function(e){
     var f = e.target.files && e.target.files[0];
     if(!f){ showInd('Sin archivo'); return; }
     if(!f.type || f.type.indexOf('image/')!==0){ showInd('Archivo no es imagen'); return; }
     if(f.size > 3*1024*1024){
-      if(!confirm('La imagen pesa más de 3MB. Puede hacer lenta la app y consumir espacio. ¿Insertar igual?')) return;
+      if(!(await uiConfirm('La imagen pesa más de 3MB. Puede hacer lenta la app y consumir espacio. ¿Insertar igual?'))) return;
     }
     var reader = new FileReader();
     reader.onerror = function(){ showInd('Error al leer la imagen'); };
@@ -10288,6 +10392,7 @@ setTimeout(function(){
 }, 260);
 
 }); // fin DOMContentLoaded
+
 </script>
 
 <!-- ═══════════════════════════════════════════════════════════
@@ -11160,14 +11265,14 @@ window.editarBio = function(){
     }
   );
 };
-window.cambiarPassword = function(){
+window.cambiarPassword = async function(){
   var user = _auth.currentUser;
   if(!user){ toast && toast('Inicia sesión primero'); return; }
-  var act = prompt('Contraseña actual:');
+  var act = (await uiPrompt('Contraseña actual:'));
   if(act===null) return;
-  var n1 = prompt('Nueva contraseña (mínimo 6 caracteres):');
+  var n1 = (await uiPrompt('Nueva contraseña (mínimo 6 caracteres):'));
   if(n1===null) return;
-  var n2 = prompt('Confirma la nueva contraseña:');
+  var n2 = (await uiPrompt('Confirma la nueva contraseña:'));
   if(n2===null) return;
   if(n1!==n2){ toast && toast('Las contraseñas no coinciden'); return; }
   if(n1.length < 6){ toast && toast('Debe tener al menos 6 caracteres'); return; }
@@ -11250,8 +11355,8 @@ window.eliminarCuenta = function(){
     confirmarUI(
       '¿Eliminar tu cuenta?',
       'Esta acción es PERMANENTE: se borran tu perfil, tus publicaciones, plantillas, favoritos, biblioteca, me gusta y comentarios guardados en el servidor. Te vamos a pedir tu contraseña para confirmar.',
-      function(){
-        var pass = prompt('Confirma tu contraseña para eliminar la cuenta:');
+      async function(){
+        var pass = (await uiPrompt('Confirma tu contraseña para eliminar la cuenta:'));
         if(pass===null) return;
         var uid = user.uid;
         var cred = firebase.auth.EmailAuthProvider.credential(user.email, pass);
@@ -11453,8 +11558,8 @@ window.abrirGrafoGuardadoDesdePerfil = function(id){
     window.abrirGrafoGuardado(id);
   }
 };
-window.borrarGrafoGuardadoDesdePerfil = function(id){
-  if(!confirm('¿Borrar este grafo? No se puede deshacer.')) return;
+window.borrarGrafoGuardadoDesdePerfil = async function(id){
+  if(!(await uiConfirm('¿Borrar este grafo? No se puede deshacer.'))) return;
   if(typeof eliminarGrafoGuardado === 'function'){
     eliminarGrafoGuardado(id);
     renderPerfil();
@@ -11481,8 +11586,8 @@ window.editarMiPub = function(pubId){
   document.getElementById('publish-modal').classList.add('open');
 };
 
-window.borrarMiPub = function(pubId){
-  if(!confirm('¿Borrar esta publicación? No se puede deshacer.')) return;
+window.borrarMiPub = async function(pubId){
+  if(!(await uiConfirm('¿Borrar esta publicación? No se puede deshacer.'))) return;
   var pubRef = _db.collection('publicaciones').doc(pubId);
   Promise.all([
     pubRef.collection('comentarios').get(),
@@ -11637,19 +11742,19 @@ function guardarPlantilla(nombre, estado, plataforma, origen, origenTitulo){
 }
 
 // Agregar una publicación del feed (por su id) como plantilla propia
-window.guardarPubComoPlantilla = function(pubId){
+window.guardarPubComoPlantilla = async function(pubId){
   if(!requireLogin('Necesitas iniciar sesión para guardar plantillas')) return;
   var p = feedMock.find(function(x){ return x.id===pubId; }) || (detalleActual && detalleActual.id===pubId ? detalleActual : null);
   if(!p || !p.grafo){ alert('Esta publicación no tiene un grafo guardado para usar como plantilla.'); return; }
   var plataformaOrigen = p.plataforma || detectarPlataformaGrafo(p.grafo);
   if(!plataformaOrigen){ alert('No se pudo leer el formato del grafo de esta publicación.'); return; }
-  var nombre = prompt('Nombre para esta plantilla:', p.titulo || 'Plantilla');
+  var nombre = (await uiPrompt('Nombre para esta plantilla:', p.titulo || 'Plantilla'));
   if(nombre===null) return;
   guardarPlantilla(nombre.trim() || p.titulo, p.grafo, plataformaOrigen, 'feed', p.titulo);
 };
 
-function borrarPlantillaGuardada(id){
-  if(!confirm('¿Borrar esta plantilla?')) return;
+async function borrarPlantillaGuardada(id){
+  if(!(await uiConfirm('¿Borrar esta plantilla?'))) return;
   _db.collection('usuarios').doc(session.user.id).collection('plantillas').doc(id).delete().then(function(){
     toast && toast('Plantilla borrada');
     cargarPlantillasUsuario();
@@ -11664,7 +11769,7 @@ window.manejarArchivoPlantilla = function(event){
   if(!file) return;
   if(!requireLogin('Necesitas iniciar sesión para guardar plantillas')) return;
   var reader = new FileReader();
-  reader.onload = function(e){
+  reader.onload = async function(e){
     var data;
     try{ data = JSON.parse(e.target.result); }
     catch(err){ alert('El archivo no es un JSON válido.'); return; }
@@ -11674,7 +11779,7 @@ window.manejarArchivoPlantilla = function(event){
     var plataforma = data.plataforma || detectarPlataformaGrafo(grafo);
     if(!plataforma){ alert('Este archivo no tiene un formato de grafo reconocible.'); return; }
     var nombreSugerido = data.titulo || file.name.replace(/\.json$/i,'');
-    var nombre = prompt('Nombre para esta plantilla:', nombreSugerido);
+    var nombre = (await uiPrompt('Nombre para esta plantilla:', nombreSugerido));
     if(nombre===null) return;
     guardarPlantilla(nombre.trim() || nombreSugerido, grafo, plataforma, 'archivo', null);
   };
@@ -13039,16 +13144,16 @@ function pintarInstitucion(datos){
       cargando.remove();
       el('<div class="inst-box">Código de invitación ('+r.usadas+' de '+r.plazas+' plazas ocupadas)</div><div class="inst-cod">'+esc(r.codigo)+'</div>');
       btn('Copiar código',function(){ try{ navigator.clipboard.writeText(r.codigo); aviso('Código copiado'); }catch(e){} },true);
-      btn('Generar un código nuevo',function(){ if(!confirm('El código anterior dejará de funcionar. ¿Continuar?')) return; llamarServidor('regenerarCodigo',{}).then(function(){ pintarInstitucion(); }).catch(function(e){ aviso(e.message); }); },true);
+      btn('Generar un código nuevo',async function(){ if(!(await uiConfirm('El código anterior dejará de funcionar. ¿Continuar?'))) return; llamarServidor('regenerarCodigo',{}).then(function(){ pintarInstitucion(); }).catch(function(e){ aviso(e.message); }); },true);
       var t=el('<div class="inst-box" style="margin-top:10px"><b>Integrantes</b></div>');
       (r.miembros||[]).forEach(function(m){
         var row=document.createElement('div'); row.className='inst-mi'; row.innerHTML='<span>'+esc(m.nombre||'Sin nombre')+(m.admin?' · responsable':'')+'</span>';
-        if(!m.admin){ var q=document.createElement('button'); q.textContent='Quitar'; q.onclick=function(){ if(!confirm('¿Quitar a '+(m.nombre||'esta persona')+'?')) return; llamarServidor('quitarMiembro',{uid:m.uid}).then(function(){ pintarInstitucion(); }).catch(function(e){ aviso(e.message); }); }; row.appendChild(q); }
+        if(!m.admin){ var q=document.createElement('button'); q.textContent='Quitar'; q.onclick=async function(){ if(!(await uiConfirm('¿Quitar a '+(m.nombre||'esta persona')+'?'))) return; llamarServidor('quitarMiembro',{uid:m.uid}).then(function(){ pintarInstitucion(); }).catch(function(e){ aviso(e.message); }); }; row.appendChild(q); }
         box.appendChild(row);
       });
     }).catch(function(e){ cargando.textContent=e.message; });
   } else {
-    btn('Salir de la institución',function(){ if(!confirm('Perderás el acceso a la suscripción institucional y a su feed. ¿Salir?')) return; llamarServidor('salirInstitucion',{}).then(function(){ aviso('Saliste de la institución'); }).catch(function(e){ aviso(e.message); }); },true);
+    btn('Salir de la institución',async function(){ if(!(await uiConfirm('Perderás el acceso a la suscripción institucional y a su feed. ¿Salir?'))) return; llamarServidor('salirInstitucion',{}).then(function(){ aviso('Saliste de la institución'); }).catch(function(e){ aviso(e.message); }); },true);
   }
 }
 
