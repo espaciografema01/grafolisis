@@ -10460,5 +10460,244 @@ body.modo-aplicar #fbar-desk{display:none!important}
   try{ if(localStorage.getItem('idxDesk')==='1') alternarIndiceDesk(true); }catch(e){}
 })();
 </script>
+<style id="b4-css">
+#view-inicio{background:#f4f0e6;overflow-y:auto}
+#view-inicio .in-wrap{max-width:1080px;width:100%;margin:0 auto;padding:28px 28px 70px;box-sizing:border-box;font-family:Inter,sans-serif;color:#3b3526}
+.in-hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,#1d1c1a,#2c2a24);color:#f0ead8;border-radius:18px;padding:26px 28px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.in-hero h1{margin:0 0 4px;font:400 28px 'IM Fell English',Georgia,serif;color:#e5c76b}
+.in-hero p{margin:0;color:#b9b19a;font-size:13px}
+.in-hero .grow{flex:1;min-width:240px}
+.in-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:11px;padding:11px 18px;font:600 13px Inter,sans-serif;cursor:pointer}
+.in-btn.p{background:#c9a84c;color:#1a1810}.in-btn.s{background:rgba(255,255,255,.1);color:#f0ead8;border:1px solid rgba(255,255,255,.18)}
+.in-btn:hover{filter:brightness(1.08)}
+.in-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.in-stat{background:#fff;border:1px solid #e2dbc8;border-radius:14px;padding:16px 18px;box-shadow:0 1px 3px rgba(60,50,20,.06)}
+.in-stat b{display:block;font:400 28px 'IM Fell English',Georgia,serif;color:#8a6d1c}.in-stat span{font-size:11.5px;color:#7d745d;letter-spacing:.3px}
+.in-cols{display:grid;grid-template-columns:1.7fr 1fr;gap:20px;align-items:start}
+.in-card{background:#fff;border:1px solid #e2dbc8;border-radius:16px;padding:18px 20px;box-shadow:0 1px 3px rgba(60,50,20,.06)}
+.in-card h3{margin:0 0 12px;font:600 13px Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#7d745d;display:flex;align-items:center;gap:8px}
+.in-card h3 .sp{flex:1}
+.in-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.in-chip{border:1px solid #d9d1bb;background:#faf8f4;color:#5a523d;border-radius:99px;padding:5px 12px;font:12px Inter,sans-serif;cursor:pointer}
+.in-chip.on{background:#1d1c1a;color:#e5c76b;border-color:#1d1c1a}
+.in-chip.add{border-style:dashed;color:#8a6d1c}
+.in-casos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.in-caso{border:1px solid #e2dbc8;border-radius:12px;padding:12px 14px;background:#faf8f4;cursor:pointer;display:flex;flex-direction:column;gap:4px;position:relative}
+.in-caso:hover{border-color:#c9a84c;background:#fff}.in-caso.act{border-color:#c9a84c;box-shadow:inset 0 0 0 1px #c9a84c}
+.in-caso .t{font:600 13.5px Inter,sans-serif;color:#2f2a1d;padding-right:26px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.in-caso .m{font-size:11px;color:#8a8168}.in-caso .f{font-size:10.5px;color:#8a6d1c}
+.in-caso .mn{position:absolute;right:6px;top:6px;border:0;background:none;color:#8a8168;border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:16px}
+.in-caso .mn:hover{background:#ece6d4}
+.in-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee8d8;font-size:13px}
+.in-row:last-child{border:0}.in-row .t{flex:1;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.in-row .t:hover{color:#8a6d1c}
+.in-row .n{color:#8a8168;font-size:11.5px}
+.in-vacio{color:#9a917a;font-size:12.5px;line-height:1.55;padding:6px 0}
+@media (max-width:900px){.in-stats{grid-template-columns:repeat(2,1fr)}.in-cols{grid-template-columns:1fr}}
+/* perfil personalizable */
+.pf-banner{height:120px;border-radius:16px 16px 0 0;margin:-16px -16px 0;position:relative}
+.pf-ava{width:76px;height:76px;border-radius:50%;border:4px solid #f4f0e6;display:flex;align-items:center;justify-content:center;font:400 32px 'IM Fell English',Georgia,serif;color:#fff;margin:-38px 0 8px 4px;position:relative}
+.pf-edit{background:#fff;border:1px solid #ddd9d0;border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-family:Inter,sans-serif}
+.pf-edit label{display:block;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:#8a8168;margin:8px 0 4px}
+.pf-edit input[type=text]{width:100%;box-sizing:border-box;border:1px solid #ddd9d0;border-radius:8px;padding:8px 10px;font:13px Inter,sans-serif;background:#faf8f4}
+.pf-cols{display:flex;gap:7px;margin-top:2px}.pf-cols button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.pf-cols button.on{border-color:#1d1c1a;box-shadow:0 0 0 2px #fff inset}
+.pf-link{font-size:12.5px;color:#8a6d1c;text-decoration:none}
+/* estilos y paletas */
+#estilos-desk{position:fixed;z-index:215;width:300px;max-height:70vh;overflow-y:auto;display:none;background:#1c1b19;border:1px solid rgba(201,168,76,.45);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.5);color:#f0ead8;font-family:Inter,sans-serif;padding:12px 14px 14px}
+#estilos-desk.on{display:block}
+#estilos-desk h4{margin:10px 0 6px;font:600 11px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#e5c76b;display:flex;align-items:center}
+#estilos-desk h4:first-child{margin-top:0}#estilos-desk h4 .sp{flex:1}
+#estilos-desk .ptl{display:flex;align-items:center;gap:6px;margin:6px 0}
+#estilos-desk .ptl .nm{width:78px;font-size:11.5px;color:#cfc8b4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#estilos-desk .sw{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);cursor:pointer;padding:0;flex:none}
+#estilos-desk .sw:hover{transform:scale(1.15)}
+#estilos-desk .mini{background:none;border:0;color:#9a9486;cursor:pointer;font-size:13px;border-radius:5px;width:24px;height:24px}
+#estilos-desk .mini:hover{background:#333;color:#fff}
+#estilos-desk .bt{background:#2b2923;border:1px solid #3a372f;color:#e5c76b;border-radius:8px;padding:6px 10px;font:600 11.5px Inter,sans-serif;cursor:pointer}
+#estilos-desk .bt:hover{background:#34322c}
+#estilos-desk .est{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #33312a;border-radius:9px;margin:5px 0;cursor:pointer;font-size:12px}
+#estilos-desk .est:hover{border-color:#c9a84c}
+#estilos-desk .est i{width:20px;height:20px;border-radius:50%;flex:none}
+#estilos-desk .est span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#estilos-desk .vac{color:#8d8978;font-size:11.5px;line-height:1.5}
+/* modo enfoque */
+body.enfoque #top-tabs-desk,body.enfoque #clin-tabbar-desk,body.enfoque #texto-acciones-desk{display:none!important}
+body.enfoque #tb-main{display:none!important}
+#enfoque-salir{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99990;display:none;align-items:center;gap:6px;background:rgba(27,26,24,.92);color:#e5c76b;border:1px solid rgba(201,168,76,.5);border-radius:99px;padding:7px 14px;font:600 12px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+body.enfoque #enfoque-salir{display:flex}
+</style>
+<script id="b4-js">
+(function(){
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function ls(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  /* ───────── vista Inicio ───────── */
+  var tt=$('toptab-crear'), vc=$('view-crear');
+  var tab=document.createElement('button'); tab.id='toptab-inicio'; tab.setAttribute('onclick',"cambiarVistaDesk('inicio')");
+  tab.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-2px"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg> Inicio';
+  tt.parentNode.insertBefore(tab,tt);
+  var vi=document.createElement('div'); vi.id='view-inicio'; vi.className='desk-view'; vi.innerHTML='<div class="in-wrap" id="inicio-desk"></div>';
+  vc.parentNode.insertBefore(vi,vc);
+  var _cv=cambiarVistaDesk;
+  cambiarVistaDesk=function(v){
+    if(v==='inicio'){
+      ['inicio','crear','explorar','perfil'].forEach(function(x){ $('view-'+x).classList.toggle('active',x===v); var t=$('toptab-'+x); if(t) t.classList.toggle('active',x===v); });
+      renderInicioDesk(); return;
+    }
+    $('view-inicio').classList.remove('active'); $('toptab-inicio').classList.remove('active');
+    return _cv.apply(this,arguments);
+  };
+  window.cambiarVistaDesk=cambiarVistaDesk;
+  /* carpetas (local, por dispositivo) */
+  function mapaCarp(){ return ls('carpetasCasosDesk',{}); }
+  function listaCarp(){ var s={}, m=mapaCarp(); Object.keys(m).forEach(function(k){ if(m[k]) s[m[k]]=1; }); (ls('carpetasListaDesk',[])).forEach(function(c){ s[c]=1; }); return Object.keys(s).sort(); }
+  var _carpSel='*';
+  window._inCarpeta=function(c){ _carpSel=c; renderInicioDesk(true); };
+  window._inNuevaCarpeta=async function(){
+    var n=await uiPrompt('Nombre de la carpeta nueva:',''); if(n===null||!n.trim()) return; n=n.trim().slice(0,30);
+    var l=ls('carpetasListaDesk',[]); if(l.indexOf(n)<0) l.push(n); lsSet('carpetasListaDesk',l); _carpSel=n; renderInicioDesk(true);
+  };
+  window._inMover=async function(id){
+    var c=listaCarp(); var n=await uiPrompt('Mover a la carpeta (déjalo vacío para quitar de carpeta).'+(c.length?'\nExistentes: '+c.join(', '):''),mapaCarp()[id]||''); if(n===null) return; n=n.trim().slice(0,30);
+    var m=mapaCarp(); if(n) m[id]=n; else delete m[id]; lsSet('carpetasCasosDesk',m);
+    if(n){ var l=ls('carpetasListaDesk',[]); if(l.indexOf(n)<0){ l.push(n); lsSet('carpetasListaDesk',l); } }
+    renderInicioDesk(true);
+  };
+  window._inBorrar=async function(id){
+    if(!(await uiConfirm('¿Borrar este caso? No se puede deshacer.'))) return;
+    eliminarGrafoGuardadoDesk(id); var m=mapaCarp(); delete m[id]; lsSet('carpetasCasosDesk',m); renderInicioDesk(true);
+  };
+  function fechaRel(t){ if(!t) return ''; var d=Date.now()-t, m=Math.round(d/60000); if(m<1) return 'hace un momento'; if(m<60) return 'hace '+m+' min'; var h=Math.round(m/60); if(h<24) return 'hace '+h+' h'; var dd=Math.round(h/24); if(dd<30) return 'hace '+dd+(dd===1?' día':' días'); return new Date(t).toLocaleDateString('es-CL'); }
+  var _inDatos=null;
+  function pintarInicio(){
+    var el=$('inicio-desk'); if(!el) return;
+    var nombre=_deskUser?(_deskUser.displayName||(_deskUser.email||'').split('@')[0]):'';
+    var grafos=listarGrafosGuardadosDesk().slice().sort(function(a,b){return (b.modificado||0)-(a.modificado||0);});
+    var actual=grafos.find(function(g){return g.id===_grafoActualIdDesk;})||grafos[0];
+    var m=mapaCarp(), carps=listaCarp();
+    var h='<div class="in-hero"><div class="grow"><h1>'+(nombre?'Hola, '+esc(nombre):'Bienvenida/o')+'</h1><p>'+(actual?'Tu último caso: <b>'+esc(actual.nombre||'Sin título')+'</b> · '+fechaRel(actual.modificado):'Empieza un caso nuevo o importa un texto para trabajarlo.')+'</p></div>'+
+      (actual?'<button class="in-btn p" onclick="abrirGrafoGuardadoDesk(\''+actual.id+'\')">Continuar donde lo dejé</button>':'')+
+      '<button class="in-btn s" onclick="nuevoGrafoDesk()">+ Caso nuevo</button><button class="in-btn s" onclick="cambiarVistaDesk(\'crear\');cambiarSubTab(\'texto\');setTimeout(abrirImportarDesk,150)">Importar un texto</button></div>';
+    var d=_inDatos||{pubs:null};
+    var pubs=d.pubs||[], likes=pubs.reduce(function(s,p){return s+(p.likes||0);},0), coms=pubs.reduce(function(s,p){return s+(p.comentarios||p.comentariosCount||p.nComentarios||0);},0);
+    h+='<div class="in-stats"><div class="in-stat"><b>'+grafos.length+'</b><span>Casos guardados</span></div><div class="in-stat"><b>'+(d.pubs?pubs.length:'–')+'</b><span>Publicaciones</span></div><div class="in-stat"><b>'+(d.pubs?likes:'–')+'</b><span>Me gusta recibidos</span></div><div class="in-stat"><b>'+(d.pubs?coms:'–')+'</b><span>Comentarios recibidos</span></div></div>';
+    h+='<div class="in-cols"><div class="in-card"><h3>Mis casos<span class="sp"></span></h3><div class="in-chips"><button class="in-chip'+(_carpSel==='*'?' on':'')+'" onclick="_inCarpeta(\'*\')">Todos ('+grafos.length+')</button>';
+    carps.forEach(function(c){ var n=grafos.filter(function(g){return m[g.id]===c;}).length; h+='<button class="in-chip'+(_carpSel===c?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+' ('+n+')</button>'; });
+    h+='<button class="in-chip'+(_carpSel==='-'?' on':'')+'" onclick="_inCarpeta(\'-\')">Sin carpeta</button><button class="in-chip add" onclick="_inNuevaCarpeta()">+ Carpeta</button></div>';
+    var vis=grafos.filter(function(g){ return _carpSel==='*'||(_carpSel==='-'?!m[g.id]:m[g.id]===_carpSel); });
+    if(!vis.length) h+='<div class="in-vacio">'+(grafos.length?'No hay casos en esta carpeta.':'Todavía no tienes casos guardados. Los casos se guardan solos mientras trabajas.')+'</div>';
+    else { h+='<div class="in-casos">'; vis.forEach(function(g){ h+='<div class="in-caso'+(g.id===_grafoActualIdDesk?' act':'')+'" data-id="'+g.id+'" tabindex="0" role="button"><button class="mn" data-mn="'+g.id+'" aria-label="Opciones del caso" title="Mover o borrar">⋯</button><div class="t">'+esc(g.nombre||'Sin título')+'</div><div class="m">Editado '+fechaRel(g.modificado)+'</div>'+(m[g.id]?'<div class="f">📁 '+esc(m[g.id])+'</div>':'')+'</div>'; }); h+='</div>'; }
+    h+='<div style="font-size:11px;color:#9a917a;margin-top:12px">Los casos y carpetas se guardan en este navegador.</div></div>';
+    h+='<div class="in-card"><h3>Mis publicaciones recientes</h3>';
+    if(!_deskUser) h+='<div class="in-vacio">Ingresa para ver tus publicaciones.</div>';
+    else if(!d.pubs) h+='<div class="in-vacio">Cargando…</div>';
+    else if(!pubs.length) h+='<div class="in-vacio">Aún no has publicado. Cuando publiques un grafo, aquí verás cómo le va.</div>';
+    else pubs.slice(0,6).forEach(function(p){ h+='<div class="in-row"><span class="t" onclick="abrirDetalleDesk(\''+p.id+'\');cambiarVistaDesk(\'explorar\')">'+esc(p.titulo||'Sin título')+'</span><span class="n">♥ '+(p.likes||0)+'</span></div>'; });
+    h+='</div></div>';
+    el.innerHTML=h;
+    [].forEach.call(el.querySelectorAll('.in-chip[data-c]'),function(b){ b.onclick=function(){ _carpSel=b.getAttribute('data-c'); pintarInicio(); }; });
+    [].forEach.call(el.querySelectorAll('.in-caso'),function(c){ var id=c.getAttribute('data-id'); c.onclick=function(e){ if(e.target.closest('.mn')) return; abrirGrafoGuardadoDesk(id); }; c.onkeydown=function(e){ if(e.key==='Enter') abrirGrafoGuardadoDesk(id); }; });
+    [].forEach.call(el.querySelectorAll('.mn'),function(b){ b.onclick=async function(e){ e.stopPropagation(); var id=b.getAttribute('data-mn'); var op=await uiPrompt('Escribe 1 para mover a una carpeta o 2 para borrar el caso:','1'); if(op==='1') _inMover(id); else if(op==='2') _inBorrar(id); }; });
+  }
+  window.renderInicioDesk=function(sinRed){
+    pintarInicio();
+    if(sinRed===true||!_deskUser||!window._db) return;
+    _db.collection('publicaciones').where('autorId','==',_deskUser.uid).get().then(function(snap){ var a=[]; snap.forEach(function(x){ var p=x.data(); p.id=x.id; p.fecha=p.fecha&&p.fecha.toDate?p.fecha.toDate().getTime():0; a.push(p); }); a.sort(function(x,y){return y.fecha-x.fecha;}); _inDatos={pubs:a}; pintarInicio(); }).catch(function(){ _inDatos={pubs:[]}; pintarInicio(); });
+  };
+  /* aterrizar en Inicio al abrir la app (tras la pantalla de acceso) */
+  var _ini=false; var _t=setInterval(function(){ if(_ini){ clearInterval(_t); return; } if(typeof _deskUser!=='undefined'&&_deskUser){ _ini=true; clearInterval(_t); cambiarVistaDesk('inicio'); } },400);
+  setTimeout(function(){ clearInterval(_t); },60000);
+
+  /* ───────── perfil personalizable ───────── */
+  var PORT={marfil:['#d9c9a0','#b8863b'],noche:['#2a2a3a','#3f3f5a'],bosque:['#4f6b5c','#2f4a3b'],vino:['#8c4a3b','#5e2c24'],mar:['#3f7580','#27505a'],ciruela:['#8a5a7a','#5e3a52']};
+  var _rp=renderPerfilDesk;
+  renderPerfilDesk=function(){
+    _rp.apply(this,arguments);
+    var tries=0, iv=setInterval(function(){
+      tries++; var el=$('perfil-desk'); if(!el||tries>40){ clearInterval(iv); return; }
+      if(!el.querySelector('.perfil-desk-name')||el.querySelector('.pf-banner')) return; clearInterval(iv);
+      _db.collection('usuarios').doc(_deskUser.uid).get().then(function(d){ mejorarPerfil(d&&d.exists?d.data():{}); }).catch(function(){ mejorarPerfil({}); });
+    },150);
+  };
+  window.renderPerfilDesk=renderPerfilDesk;
+  function mejorarPerfil(u){
+    var el=$('perfil-desk'); if(!el||el.querySelector('.pf-banner')) return;
+    var nm=el.querySelector('.perfil-desk-name'), nombre=nm?nm.textContent:'?', col=PORT[u.portada]||PORT.marfil;
+    var b=document.createElement('div'); b.className='pf-banner'; b.style.background='linear-gradient(120deg,'+col[0]+','+col[1]+')'; el.insertBefore(b,el.firstChild);
+    var av=document.createElement('div'); av.className='pf-ava'; av.style.background=col[1]; av.textContent=(nombre.trim().charAt(0)||'?').toUpperCase(); el.insertBefore(av,nm);
+    var extra=document.createElement('div'); extra.className='pf-edit';
+    extra.innerHTML='<div style="font:600 11px Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#7d745d">Personaliza tu perfil</div><label>Color de portada</label><div class="pf-cols" id="pf-cols"></div><label for="pf-ori">Orientación o formación</label><input type="text" id="pf-ori" maxlength="80" placeholder="Ej.: Psicoanálisis lacaniano · Santiago" value="'+esc(u.orientacion||'')+'"><label for="pf-lnk">Enlace (sitio, Instagram, etc.)</label><input type="text" id="pf-lnk" maxlength="160" placeholder="https://…" value="'+esc(u.enlace||'')+'"><button class="perfil-desk-save" id="pf-save" style="margin-top:10px">Guardar perfil</button>'+(u.enlace?'<div style="margin-top:8px"><a class="pf-link" href="'+esc(u.enlace)+'" target="_blank" rel="noopener noreferrer">'+esc(u.enlace)+'</a></div>':'');
+    var bio=el.querySelector('#perfil-bio-desk'); el.insertBefore(extra,bio);
+    var sel=u.portada||'marfil', cols=extra.querySelector('#pf-cols');
+    Object.keys(PORT).forEach(function(k){ var x=document.createElement('button'); x.type='button'; x.setAttribute('aria-label','Portada '+k); x.style.background='linear-gradient(120deg,'+PORT[k][0]+','+PORT[k][1]+')'; if(k===sel) x.className='on'; x.onclick=function(){ sel=k; [].forEach.call(cols.children,function(c){c.classList.remove('on');}); x.classList.add('on'); b.style.background='linear-gradient(120deg,'+PORT[k][0]+','+PORT[k][1]+')'; av.style.background=PORT[k][1]; }; cols.appendChild(x); });
+    extra.querySelector('#pf-save').onclick=function(){
+      var lnk=$('pf-lnk').value.trim(); if(lnk&&!/^https?:\/\//i.test(lnk)) lnk='https://'+lnk;
+      _db.collection('usuarios').doc(_deskUser.uid).set({portada:sel,orientacion:$('pf-ori').value.trim().slice(0,80),enlace:lnk.slice(0,160)},{merge:true}).then(function(){ uiToast('Perfil guardado ✓',{tipo:'ok'}); }).catch(function(e){ uiToast('No se pudo guardar: '+e.message,{tipo:'error'}); });
+    };
+  }
+
+  /* ───────── paletas y estilos guardables ───────── */
+  var panel=document.createElement('div'); panel.id='estilos-desk'; panel.setAttribute('role','dialog'); panel.setAttribute('aria-label','Paletas y estilos'); document.body.appendChild(panel);
+  var PAL0=[{n:'Marfil',c:['#1a1a1a','#8c4a3b','#b8863b','#4f6b5c','#3f7580','#5a5f8a']}];
+  function paletas(){ return ls('paletasDesk',null)||PAL0.slice(); }
+  function estilos(){ return ls('estilosDesk',[]); }
+  var PROPS_N=['background-color','border-color','border-width','width','height','shape','color','font-size'], PROPS_E=['line-color','target-arrow-color','width','line-style'];
+  function sincronizar(){ if(typeof _deskUser!=='undefined'&&_deskUser&&window._db){ _db.collection('usuarios').doc(_deskUser.uid).set({biblioteca:{paletas:paletas(),estilos:estilos()}},{merge:true}).catch(function(){}); } }
+  function pintarEstilos(){
+    var h='<h4>Paletas<span class="sp"></span><button class="bt" id="es-newp">+ Nueva</button></h4>';
+    paletas().forEach(function(p,i){ h+='<div class="ptl"><span class="nm" title="'+esc(p.n)+'">'+esc(p.n)+'</span>'+p.c.map(function(c){ return '<button class="sw" style="background:'+c+'" data-c="'+c+'" title="Aplicar '+c+' a la selección" aria-label="Aplicar color '+c+'"></button>'; }).join('')+'<button class="mini" data-dp="'+i+'" title="Eliminar paleta" aria-label="Eliminar paleta">✕</button></div>'; });
+    h+='<h4>Estilos de elemento<span class="sp"></span><button class="bt" id="es-newe">Guardar el seleccionado</button></h4>';
+    var es=estilos(); if(!es.length) h+='<div class="vac">Selecciona un nodo o una línea con el aspecto que te gusta y guárdalo para aplicarlo después a otros.</div>';
+    es.forEach(function(e,i){ h+='<div class="est" data-ae="'+i+'" tabindex="0" role="button"><i style="background:'+esc(e.p['background-color']||e.p['line-color']||'#888')+'"></i><span>'+esc(e.n)+' <small style="color:#8d8978">('+(e.t==='n'?'nodo':'línea')+')</small></span><button class="mini" data-de="'+i+'" title="Eliminar estilo" aria-label="Eliminar estilo">✕</button></div>'; });
+    panel.innerHTML=h;
+    panel.querySelector('#es-newp').onclick=async function(){
+      var n=await uiPrompt('Nombre de la paleta:','Mi paleta'); if(n===null) return;
+      var base=[]; try{ cy.nodes().forEach(function(x){ var c=x.style('background-color'); if(c&&base.indexOf(c)<0) base.push(c); }); }catch(e){}
+      var rgb2hex=function(c){ var m=String(c).match(/\d+/g); return m&&m.length>=3?'#'+m.slice(0,3).map(function(v){return ('0'+(+v).toString(16)).slice(-2);}).join(''):c; };
+      var cs=base.map(rgb2hex).slice(0,6); if(cs.length<2) cs=['#1a1a1a','#8c4a3b','#b8863b','#4f6b5c','#3f7580','#5a5f8a'];
+      var l=paletas(); l.push({n:(n.trim()||'Mi paleta').slice(0,20),c:cs}); lsSet('paletasDesk',l); sincronizar(); pintarEstilos(); uiToast('Paleta creada con los colores de tu grafo. Para cambiar un color, quítala y créala de nuevo.');
+    };
+    panel.querySelector('#es-newe').onclick=async function(){
+      var s=cy.$(':selected'); if(!s.length){ uiToast('Selecciona primero un nodo o una línea.'); return; }
+      var el0=s[0], esN=el0.isNode(), props={}; (esN?PROPS_N:PROPS_E).forEach(function(k){ try{ props[k]=el0.style(k); }catch(e){} });
+      var n=await uiPrompt('Nombre del estilo:',esN?'Mi nodo':'Mi línea'); if(n===null) return;
+      var l=estilos(); l.push({n:(n.trim()||'Estilo').slice(0,24),t:esN?'n':'e',p:props}); lsSet('estilosDesk',l); sincronizar(); pintarEstilos(); uiToast('Estilo guardado ✓',{tipo:'ok'});
+    };
+    [].forEach.call(panel.querySelectorAll('.sw'),function(b){ b.onclick=function(){ aplicarColorSeleccionado(b.getAttribute('data-c')); }; });
+    [].forEach.call(panel.querySelectorAll('[data-dp]'),function(b){ b.onclick=function(){ var l=paletas(); l.splice(+b.getAttribute('data-dp'),1); lsSet('paletasDesk',l); sincronizar(); pintarEstilos(); }; });
+    [].forEach.call(panel.querySelectorAll('[data-de]'),function(b){ b.onclick=function(e){ e.stopPropagation(); var l=estilos(); l.splice(+b.getAttribute('data-de'),1); lsSet('estilosDesk',l); sincronizar(); pintarEstilos(); }; });
+    [].forEach.call(panel.querySelectorAll('.est'),function(b){ b.onclick=function(){
+      var e=estilos()[+b.getAttribute('data-ae')]; var s=cy.$(':selected').filter(e.t==='n'?'node':'edge'); if(!s.length){ uiToast('Selecciona '+(e.t==='n'?'un nodo':'una línea')+' para aplicarle el estilo.'); return; }
+      s.forEach(function(x){ Object.keys(e.p).forEach(function(k){ try{ x.style(k,e.p[k]); }catch(er){} }); }); try{ snapshot(); }catch(er){} uiToast('Estilo aplicado a '+s.length+' elemento(s)',{tipo:'ok'});
+    }; });
+  }
+  window.alternarEstilosDesk=function(ancla){
+    if(panel.classList.contains('on')){ panel.classList.remove('on'); return; }
+    pintarEstilos(); var r=(ancla||$('btn-capas-desk')||document.body).getBoundingClientRect(); panel.style.left=Math.max(10,Math.min(window.innerWidth-312,r.left))+'px'; panel.style.top=(r.bottom+8)+'px'; panel.classList.add('on');
+  };
+  document.addEventListener('mousedown',function(e){ if(panel.classList.contains('on')&&!panel.contains(e.target)&&!e.target.closest('#btn-estilos-desk,#fb-estilos')) panel.classList.remove('on'); });
+  var capas=$('btn-capas-desk');
+  if(capas){ var eb=document.createElement('button'); eb.id='btn-estilos-desk'; eb.className=capas.className; eb.type='button'; eb.title='Paletas y estilos guardados'; eb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-2px"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.7 4.7 0 0 0 22 10.7C22 5.9 17.5 2 12 2z"/></svg> Estilos'; eb.onclick=function(){ alternarEstilosDesk(eb); }; capas.parentNode.insertBefore(eb,capas.nextSibling); }
+  var fbEl=$('fbar-desk');
+  if(fbEl){ var fe=document.createElement('button'); fe.id='fb-estilos'; fe.type='button'; fe.title='Paletas y estilos'; fe.setAttribute('aria-label','Paletas y estilos'); fe.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.7 4.7 0 0 0 22 10.7C22 5.9 17.5 2 12 2z"/></svg>'; fe.onclick=function(){ alternarEstilosDesk(fe); }; fbEl.insertBefore(fe,fbEl.querySelector('.sep')); }
+  /* sincroniza la biblioteca desde la nube al entrar */
+  var _sy=false, _ts=setInterval(function(){ if(_sy){ clearInterval(_ts); return; } if(typeof _deskUser!=='undefined'&&_deskUser&&window._db){ _sy=true; clearInterval(_ts); _db.collection('usuarios').doc(_deskUser.uid).get().then(function(d){ var b=d.exists&&d.data().biblioteca; if(b){ if(b.paletas&&b.paletas.length) lsSet('paletasDesk',b.paletas); if(b.estilos) lsSet('estilosDesk',b.estilos); } }).catch(function(){}); } },700);
+
+  /* ───────── modo enfoque ───────── */
+  var sal=document.createElement('button'); sal.id='enfoque-salir'; sal.type='button'; sal.innerHTML='Salir del modo enfoque <kbd style="font:11px Inter;opacity:.7;border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:1px 5px">Esc</kbd>'; sal.onclick=function(){ alternarEnfoqueDesk(false); }; document.body.appendChild(sal);
+  window.alternarEnfoqueDesk=function(on){
+    on=(on===undefined)?!document.body.classList.contains('enfoque'):on; document.body.classList.toggle('enfoque',!!on);
+    var bh=document.querySelector('#clin-grafo-desk > div:first-child'); 
+    setTimeout(function(){ try{ cy.resize(); }catch(e){} },80); if(on) uiToast('Modo enfoque activado. Pulsa Esc para salir.');
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&document.body.classList.contains('enfoque')){ alternarEnfoqueDesk(false); }
+    else if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==='F'||e.key==='f')){ e.preventDefault(); alternarEnfoqueDesk(); }
+  });
+  var ref=$('btn-estilos-desk')||capas;
+  if(ref){ var fb2=document.createElement('button'); fb2.id='btn-enfoque-desk'; fb2.className=ref.className; fb2.type='button'; fb2.title='Modo enfoque (Ctrl+Mayús+F): oculta barras y deja sólo el trabajo'; fb2.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-2px"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Enfoque'; fb2.onclick=function(){ alternarEnfoqueDesk(); }; ref.parentNode.insertBefore(fb2,ref.nextSibling); }
+})();
+</script>
 </body>
 </html>

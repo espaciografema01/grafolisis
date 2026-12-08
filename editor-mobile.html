@@ -795,6 +795,16 @@ const _db   = firebase.firestore();
 button:focus:not(:focus-visible),[role=button]:focus:not(:focus-visible){outline:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<style id="docs-m-css">
+#texto-docs-m{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;gap:4px;padding:6px 8px;background:#161616;border-bottom:1px solid #2b2b2b;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#texto-docs-m .dm{flex:none;display:flex;align-items:center;gap:4px;min-height:34px;padding:0 6px 0 12px;border-radius:17px;background:#242424;color:#aaa;font:12px Inter,sans-serif;white-space:nowrap;max-width:60vw}
+#texto-docs-m .dm.on{background:#c9a84c;color:#1a1a1a;font-weight:700}
+#texto-docs-m .dm .n{overflow:hidden;text-overflow:ellipsis}
+#texto-docs-m .dm button{background:none;border:0;color:inherit;opacity:.7;width:28px;height:28px;font-size:13px;padding:0}
+#texto-docs-m .add{flex:none;min-width:34px;min-height:34px;border-radius:17px;background:none;border:1px dashed #555;color:#c9a84c;font-size:18px}
+#texto-corpus-wrap #texto-corpus,#texto-corpus-wrap #texto-corpus-highlight{padding-top:58px}
+#texto-docs-m{z-index:3}
+</style>
 </head>
 <body>
 <style id="ui-core-css">
@@ -959,6 +969,7 @@ button:focus:not(:focus-visible),[role=button]:focus:not(:focus-visible){outline
               <div class="tb-niv" id="texto-busq-niv"></div>
               <div class="tb-fila" style="margin-top:6px"><button class="tb-marcar" onclick="busqMarcarTodas()">Resaltar todas las coincidencias</button></div>
             </div>
+            <div id="texto-docs-m" role="tablist" aria-label="Documentos del caso"></div>
             <div id="texto-corpus-highlight" aria-hidden="true"></div>
             <textarea id="texto-corpus" placeholder="Ubica aquí la narración o el texto que quieres analizar…" autocomplete="off" autocorrect="off" spellcheck="false" oninput="onCorpusInput()"></textarea>
             
@@ -2566,6 +2577,41 @@ function onCorpusInput(){
   programarAutoguardado();
 }
 window.onCorpusInput = onCorpusInput;
+
+/* ===== Varios documentos por caso (compatible con desktop) ===== */
+var _DM={docs:[{id:'d1',nombre:'Documento 1',texto:'',res:[],vin:[],fmt:null}],act:0};
+function _dmGuardar(){ var d=_DM.docs[_DM.act]; if(!d) return; d.texto=corpusTexto||''; d.res=resaltados; d.vin=vinculos; }
+function _dmCargar(){ var d=_DM.docs[_DM.act]; corpusTexto=d.texto||''; resaltados=d.res=d.res||[]; vinculos=d.vin=d.vin||[]; var ta=document.getElementById('texto-corpus'); if(ta) ta.value=corpusTexto; try{ renderTextoHighlight(); }catch(e){} _dmPintar(); }
+function _docsSerializarM(){ _dmGuardar(); return _DM.docs.map(function(d){ return {id:d.id,nombre:d.nombre,texto:d.texto,res:d.res,vin:d.vin,fmt:d.fmt}; }); }
+function _docsActM(){ return _DM.act; }
+function _docsResetM(){ _DM.docs=[{id:'d1',nombre:'Documento 1',texto:'',res:[],vin:[],fmt:null}]; _DM.act=0; _dmPintar(); }
+function _docsRestaurarM(s){
+  if(s&&s.documentos&&s.documentos.length){ _DM.docs=s.documentos.map(function(d,i){ return {id:d.id||('d'+(i+1)),nombre:d.nombre||('Documento '+(i+1)),texto:d.texto||'',res:d.res||[],vin:d.vin||[],fmt:d.fmt||null}; }); _DM.act=Math.min(s.docActivo||0,_DM.docs.length-1); var d=_DM.docs[_DM.act]; corpusTexto=d.texto; resaltados=d.res; vinculos=d.vin; }
+  else { _DM.docs=[{id:'d1',nombre:'Documento 1',texto:corpusTexto||'',res:resaltados||[],vin:vinculos||[],fmt:null}]; _DM.act=0; }
+  _dmPintar();
+}
+function _dmCambiar(i){ if(i===_DM.act||!_DM.docs[i]) return; _dmGuardar(); _DM.act=i; _dmCargar(); try{ programarAutoguardado(); }catch(e){} }
+async function _dmNuevo(){ var n=await uiPrompt('Nombre del documento nuevo:','Documento '+(_DM.docs.length+1)); if(n===null) return; n=(n.trim()||('Documento '+(_DM.docs.length+1))).slice(0,40); _dmGuardar(); _DM.docs.push({id:'d'+Date.now(),nombre:n,texto:'',res:[],vin:[],fmt:null}); _DM.act=_DM.docs.length-1; _dmCargar(); try{ programarAutoguardado(); }catch(e){} }
+async function _dmRenombrar(i){ var n=await uiPrompt('Nuevo nombre del documento:',_DM.docs[i].nombre); if(n===null||!n.trim()) return; _DM.docs[i].nombre=n.trim().slice(0,40); _dmPintar(); try{ programarAutoguardado(); }catch(e){} }
+async function _dmEliminar(i){
+  if(_DM.docs.length<=1) return; if(!(await uiConfirm('¿Eliminar el documento «'+_DM.docs[i].nombre+'»? Se perderán su texto y sus resaltados.'))) return;
+  _dmGuardar(); var rem=_DM.docs.splice(i,1)[0]; _DM.act=Math.max(0,Math.min(_DM.act>i?_DM.act-1:(_DM.act===i?Math.max(0,i-1):_DM.act),_DM.docs.length-1)); _dmCargar(); try{ programarAutoguardado(); }catch(e){}
+  uiDeshacer('Documento eliminado',function(){ _DM.docs.splice(i,0,rem); _DM.act=i; _dmCargar(); try{ programarAutoguardado(); }catch(e){} });
+}
+function _dmPintar(){
+  var b=document.getElementById('texto-docs-m'); if(!b) return; b.innerHTML=''; var wrap=b.parentNode;
+  _DM.docs.forEach(function(d,i){
+    var t=document.createElement('div'); t.className='dm'+(i===_DM.act?' on':''); t.setAttribute('role','tab');
+    var n=document.createElement('span'); n.className='n'; n.textContent=d.nombre; t.appendChild(n);
+    if(_DM.docs.length>1){ var x=document.createElement('button'); x.type='button'; x.setAttribute('aria-label','Eliminar documento'); x.textContent='✕'; x.onclick=function(e){ e.stopPropagation(); _dmEliminar(i); }; t.appendChild(x); }
+    var lp; t.onclick=function(){ _dmCambiar(i); }; t.oncontextmenu=function(e){ e.preventDefault(); _dmRenombrar(i); };
+    t.addEventListener('touchstart',function(){ lp=setTimeout(function(){ _dmRenombrar(i); },650); },{passive:true}); t.addEventListener('touchend',function(){ clearTimeout(lp); }); t.addEventListener('touchmove',function(){ clearTimeout(lp); },{passive:true});
+    b.appendChild(t);
+  });
+  var a=document.createElement('button'); a.type='button'; a.className='add'; a.setAttribute('aria-label','Nuevo documento'); a.textContent='+'; a.onclick=_dmNuevo; b.appendChild(a);
+}
+window._dmCambiar=_dmCambiar; window._dmNuevo=_dmNuevo; window._docsSerializarM=_docsSerializarM;
+document.addEventListener('DOMContentLoaded',function(){ _dmGuardar(); _dmPintar(); });
 /* ===== Importar texto (TXT / MD / DOCX / PDF) ===== */
 var _impCrudo='', _impNombre='', _impManualEd=false, _impCursor=null, _impLibs={};
 function _impCargarScript(src){
@@ -4098,6 +4144,7 @@ function snapshotEstadoActual(){
     modoAplicar: _modoAplicar,
     // Flujo clínico: transcripción, recortes y capa de interpretación
     corpusTexto: corpusTexto,
+    documentos: (typeof _docsSerializarM==='function')?_docsSerializarM():undefined, docActivo: (typeof _docsActM==='function')?_docsActM():undefined,
     resaltados: resaltados,
     vinculos: vinculos,
     recortes: recortes,
@@ -4586,6 +4633,7 @@ function _restoreSnapInner(s, soloGrafo){
   if(!soloGrafo){
     corpusTexto = s.corpusTexto || '';
     resaltados = s.resaltados || []; vinculos = s.vinculos || [];
+    try{ _docsRestaurarM(s); }catch(_e){ console.warn(_e); }
     try{ if(window.GrafoFiguras) GrafoFiguras.cargar(s.figuras||null); }catch(_e){}
     var taCorpus=document.getElementById('texto-corpus');
     if(taCorpus) taCorpus.value = corpusTexto;
@@ -9914,6 +9962,7 @@ function limpiarSilencioso(){
   vCount=1;
   iCount=1;
   corpusTexto=''; resaltados=[]; vinculos=[];
+  try{ _docsResetM(); }catch(_e){}
   try{ if(window.GrafoFiguras) GrafoFiguras.cargar(null); }catch(_e){}
   var taCorpus=document.getElementById('texto-corpus');
   if(taCorpus) taCorpus.value='';
@@ -12408,6 +12457,7 @@ function capturarGrafoActual(){
     // prima de trabajo y no deben salir de este dispositivo al publicar.
     if(estado && typeof estado==='object'){
       delete estado.corpusTexto;
+      delete estado.documentos; delete estado.docActivo;
       delete estado.resaltados;
       delete estado.vinculos;
       delete estado.recortes;
