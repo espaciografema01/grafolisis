@@ -781,6 +781,11 @@ body.plan-free .my-pub-thumb::after{font-size:9vw}
 body.enfoque-m #tab-bar,body.enfoque-m #clin-tabbar,body.enfoque-m #texto-barra,body.enfoque-m #texto-docs-m{display:none!important}
 body.enfoque-m #texto-corpus-wrap #texto-corpus,body.enfoque-m #texto-corpus-wrap #texto-corpus-highlight{padding-top:20px}
 #enf-out-m{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:90;display:none;background:rgba(30,30,28,.85);color:#eee;border:1px solid #555;border-radius:20px;padding:6px 14px;font:12px Inter,sans-serif}
+
+#es-fab{position:fixed;left:12px;bottom:212px;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:52px;height:52px;border-radius:50%;border:1px solid #555;background:#2a2a28;color:#eee;box-shadow:0 3px 10px rgba(0,0,0,.2);font:600 9px Inter,sans-serif;cursor:pointer;padding:0}#es-fab svg{width:20px;height:20px}
+.sw-m{width:30px;height:30px;border-radius:50%;border:2px solid #555;padding:0;flex-shrink:0}
+#in-m{padding:0 0 8px}.in-stats{display:flex;gap:6px;margin:6px 0 10px}.in-stats div{flex:1;background:#2a2a28;border:1px solid #3a3a37;border-radius:10px;padding:8px 4px;text-align:center}.in-stats b{display:block;font:600 17px Inter,sans-serif;color:#eee}.in-stats span{font:10px Inter,sans-serif;color:#9a968c}
+.in-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.in-chip{padding:6px 12px;border:1px solid #444;background:#2a2a28;color:#eee;border-radius:16px;font:12px Inter,sans-serif;cursor:pointer}.in-chip.on{background:#c9a227;color:#1a1a1a;border-color:#c9a227}.in-chip.add{border-style:dashed}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -4719,6 +4724,69 @@ function _preguntarAlIniciar(){
   }catch(e){}
 }
 window.abrirMisGrafos=abrirMisGrafos; window.cerrarMisGrafos=cerrarMisGrafos; window.misGrafosPreguntar=misGrafosPreguntar; window.guardarAhora=guardarAhora;
+
+/* ===== Móvil: Inicio (carpetas + estadísticas) y paletas/estilos ===== */
+function _lsM(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
+function _lsSetM(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+var _carpSelM='*';
+function _mapaCarpM(){ return _lsM('carpetasCasosM',{}); }
+function _listaCarpM(){ var s={},m=_mapaCarpM(); Object.keys(m).forEach(function(k){ if(m[k]) s[m[k]]=1; }); _lsM('carpetasListaM',[]).forEach(function(c){ s[c]=1; }); return Object.keys(s).sort(); }
+var _abrirMisGrafosOrig=abrirMisGrafos;
+abrirMisGrafos=function(modoInicio){
+  _abrirMisGrafosOrig(modoInicio);
+  try{ _decorarInicioM(modoInicio); }catch(e){ console.warn(e); }
+};
+window.abrirMisGrafos=abrirMisGrafos;
+function _decorarInicioM(modoInicio){
+  var cont=document.getElementById('misgrafos-lista'); if(!cont) return;
+  var idx=listarGrafosGuardados().slice().sort(function(a,b){ return (b.modificado||0)-(a.modificado||0); });
+  var cards=[].slice.call(cont.querySelectorAll('.mg-card')); cards.forEach(function(c,i){ if(idx[i]) c.setAttribute('data-id',idx[i].id); });
+  var m=_mapaCarpM(), carps=_listaCarpM();
+  var prev=document.getElementById('in-m'); if(prev) prev.remove();
+  var d=document.createElement('div'); d.id='in-m';
+  var pal=0; try{ _dmGuardar(); pal=_DM.docs.reduce(function(s,x){ return s+((x.texto||'').trim()?x.texto.trim().split(/\s+/).length:0); },0); }catch(e){}
+  var nn=0,ne=0; try{ nn=cy.nodes().length; ne=cy.edges().length; }catch(e){}
+  var nres=0; try{ nres=_DM.docs.reduce(function(s,x){ return s+(x.res||[]).length; },0); }catch(e){}
+  d.innerHTML='<div class="in-stats"><div><b>'+idx.length+'</b><span>casos</span></div><div><b>'+nn+'</b><span>nodos</span></div><div><b>'+ne+'</b><span>líneas</span></div><div><b>'+pal+'</b><span>palabras</span></div><div><b>'+nres+'</b><span>resaltados</span></div></div>'+
+    '<div class="in-chips"><button class="in-chip'+(_carpSelM==='*'?' on':'')+'" data-c="*">Todos</button>'+carps.map(function(c){ return '<button class="in-chip'+(_carpSelM===c?' on':'')+'" data-c="'+_escM(c)+'">'+_escM(c)+'</button>'; }).join('')+'<button class="in-chip'+(_carpSelM==='-'?' on':'')+'" data-c="-">Sin carpeta</button><button class="in-chip add" id="in-newc">+ Carpeta</button></div>';
+  cont.parentNode.insertBefore(d,cont);
+  [].forEach.call(d.querySelectorAll('.in-chip[data-c]'),function(b){ b.onclick=function(){ _carpSelM=b.getAttribute('data-c'); abrirMisGrafos(modoInicio); }; });
+  document.getElementById('in-newc').onclick=async function(){ var n=await uiPrompt('Nombre de la carpeta nueva:',''); if(n===null||!n.trim()) return; n=n.trim().slice(0,30); var l=_lsM('carpetasListaM',[]); if(l.indexOf(n)<0) l.push(n); _lsSetM('carpetasListaM',l); _carpSelM=n; abrirMisGrafos(modoInicio); };
+  cards.forEach(function(c){ var id=c.getAttribute('data-id'); if(!id) return;
+    var vis=_carpSelM==='*'||(_carpSelM==='-'?!m[id]:m[id]===_carpSelM); if(!vis){ c.style.display='none'; return; }
+    var nom=c.querySelector('.mg-nom'); if(nom&&m[id]){ var t=document.createElement('small'); t.textContent=' · '+m[id]; t.style.color='#c9a227'; nom.appendChild(t); }
+    var b=document.createElement('button'); b.className='mg-btn'; b.textContent='📁'; b.setAttribute('aria-label','Mover a carpeta'); b.onclick=async function(){ var cs=_listaCarpM(); var n=await uiPrompt('Mover a la carpeta (vacío = quitar de carpeta).'+(cs.length?'\nExistentes: '+cs.join(', '):''),m[id]||''); if(n===null) return; n=n.trim().slice(0,30); var mm=_mapaCarpM(); if(n){ mm[id]=n; var l=_lsM('carpetasListaM',[]); if(l.indexOf(n)<0){ l.push(n); _lsSetM('carpetasListaM',l); } } else delete mm[id]; _lsSetM('carpetasCasosM',mm); abrirMisGrafos(modoInicio); };
+    c.insertBefore(b,c.querySelector('.mg-del')); });
+  if(cards.length&&cards.every(function(c){return c.style.display==='none';})){ var v=document.createElement('div'); v.style.cssText='color:#888;font-size:12px;text-align:center;padding:14px'; v.textContent='No hay casos en esta carpeta.'; cont.appendChild(v); }
+}
+/* ── paletas y estilos ── */
+var _PAL0=[{n:'Marfil',c:['#1a1a1a','#8c4a3b','#b8863b','#4f6b5c','#3f7580','#5a5f8a']}];
+function _palsM(){ return _lsM('paletasM',null)||_PAL0.slice(); }
+function _estsM(){ return _lsM('estilosM',[]); }
+var _PN=['background-color','border-color','border-width','width','height','shape','color','font-size'], _PE=['line-color','target-arrow-color','width','line-style'];
+function _rgb2hexM(c){ var m=String(c).match(/\d+/g); return m&&m.length>=3?'#'+m.slice(0,3).map(function(v){return ('0'+(+v).toString(16)).slice(-2);}).join(''):c; }
+function abrirEstilosM(){
+  var h='<div class="bsheet-title">Paletas y estilos</div><div class="fm-sub">Toca un nodo o una línea en el grafo y luego aplica un color o estilo.</div><div class="fm-l">Paletas <button type="button" class="fm-c" id="es-np" style="min-height:30px;margin-left:8px">+ Nueva</button></div>';
+  _palsM().forEach(function(p,i){ h+='<div class="ly-r"><span style="min-width:70px;font:13px Inter,sans-serif;color:#ddd">'+_escM(p.n)+'</span>'+p.c.map(function(c){ return '<button type="button" class="sw-m" data-c="'+c+'" style="background:'+c+'" aria-label="Aplicar '+c+'"></button>'; }).join('')+(_palsM().length>1?'<button type="button" class="fm-c" data-dp="'+i+'" style="min-height:30px;min-width:30px;padding:0" aria-label="Quitar paleta">✕</button>':'')+'</div>'; });
+  h+='<div class="fm-l">Estilos guardados <button type="button" class="fm-c" id="es-ne" style="min-height:30px;margin-left:8px">Guardar el seleccionado</button></div>';
+  var es=_estsM(); if(!es.length) h+='<div class="fm-sub">Selecciona un nodo o línea con el aspecto que te gusta y guárdalo para usarlo en otros.</div>';
+  es.forEach(function(e,i){ h+='<div class="ly-r"><i style="background:'+_escM(e.p['background-color']||e.p['line-color']||'#888')+'"></i><button type="button" class="fm-c" data-ae="'+i+'" style="flex:1;text-align:left">'+_escM(e.n)+' <small>('+(e.t==='n'?'nodo':'línea')+')</small></button><button type="button" class="fm-c" data-de="'+i+'" style="min-height:30px;min-width:30px;padding:0" aria-label="Borrar estilo">✕</button></div>'; });
+  h+='<button class="bsheet-close" onclick="_cerrarM(\'est-sheet-m\')">Listo</button>';
+  var o=_hojaM('est-sheet-m',h);
+  _$('es-np').onclick=async function(){ var n=await uiPrompt('Nombre de la paleta:','Mi paleta'); if(n===null) return; var base=[]; try{ cy.nodes().forEach(function(x){ var c=_rgb2hexM(x.style('background-color')); if(c&&base.indexOf(c)<0) base.push(c); }); }catch(e){} if(base.length<2) base=_PAL0[0].c.slice(); var l=_palsM(); l.push({n:(n.trim()||'Mi paleta').slice(0,20),c:base.slice(0,6)}); _lsSetM('paletasM',l); abrirEstilosM(); uiToast('Paleta creada con los colores de tu grafo.'); };
+  _$('es-ne').onclick=async function(){ var s=cy.$(':selected'); if(!s.length){ uiToast('Selecciona primero un nodo o una línea.'); return; } var e0=s[0],esN=e0.isNode(),props={}; (esN?_PN:_PE).forEach(function(k){ try{ props[k]=e0.style(k); }catch(e){} }); var n=await uiPrompt('Nombre del estilo:',esN?'Mi nodo':'Mi línea'); if(n===null) return; var l=_estsM(); l.push({n:(n.trim()||'Estilo').slice(0,24),t:esN?'n':'e',p:props}); _lsSetM('estilosM',l); abrirEstilosM(); uiToast('Estilo guardado ✓'); };
+  [].forEach.call(o.querySelectorAll('.sw-m'),function(b){ b.onclick=function(){ var s=cy.$(':selected'); if(!s.length){ uiToast('Selecciona un nodo o una línea.'); return; } var c=b.getAttribute('data-c'); s.forEach(function(x){ if(x.isNode()) x.style('background-color',c); else { x.style('line-color',c); x.style('target-arrow-color',c); } }); try{ snapshot(); }catch(e){} uiToast('Color aplicado a '+s.length+' elemento(s)'); }; });
+  [].forEach.call(o.querySelectorAll('[data-dp]'),function(b){ b.onclick=function(){ var l=_palsM(); l.splice(+b.getAttribute('data-dp'),1); _lsSetM('paletasM',l); abrirEstilosM(); }; });
+  [].forEach.call(o.querySelectorAll('[data-de]'),function(b){ b.onclick=function(){ var l=_estsM(); l.splice(+b.getAttribute('data-de'),1); _lsSetM('estilosM',l); abrirEstilosM(); }; });
+  [].forEach.call(o.querySelectorAll('[data-ae]'),function(b){ b.onclick=function(){ var e=_estsM()[+b.getAttribute('data-ae')], s=cy.$(':selected').filter(e.t==='n'?'node':'edge'); if(!s.length){ uiToast('Selecciona '+(e.t==='n'?'un nodo':'una línea')+' para aplicarle el estilo.'); return; } s.forEach(function(x){ Object.keys(e.p).forEach(function(k){ try{ x.style(k,e.p[k]); }catch(er){} }); }); try{ snapshot(); }catch(er){} uiToast('Estilo aplicado a '+s.length+' elemento(s)'); }; });
+  o.classList.add('open');
+}
+window.abrirEstilosM=abrirEstilosM;
+(function(){
+  var f=document.createElement('button'); f.id='es-fab'; f.type='button'; f.setAttribute('aria-label','Paletas y estilos'); f.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21c-1.5 0-1.5-2 0-3s3-1 3-3"/></svg><span>Estilos</span>';
+  f.onclick=abrirEstilosM; document.body.appendChild(f);
+  setInterval(function(){ var t=document.querySelector('.tab-btn.active'); f.style.display=(t&&t.getAttribute('data-tab')==='crear'&&_subActM()==='grafo'&&!document.body.classList.contains('enfoque-m'))?'flex':'none'; },350);
+})();
 
 // ── Modal de texto inline (reemplaza prompt del navegador) ──
 var _textInlineCallback = null;
