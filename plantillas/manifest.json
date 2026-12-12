@@ -1,0 +1,210 @@
+[
+ {
+  "id": "grafo-01-celula-elemental",
+  "nombre": "Grafo 1 · Célula elemental (S, S′, $, Δ)",
+  "grupo": "Grafo del deseo",
+  "mono": true,
+  "ancho": 2000,
+  "alto": 1538
+ },
+ {
+  "id": "grafo-01b-celula-elemental-numerada",
+  "nombre": "Grafo 1 · Célula elemental, versión con (1) y (2)",
+  "grupo": "Grafo del deseo",
+  "mono": true,
+  "ancho": 2000,
+  "alto": 1551
+ },
+ {
+  "id": "grafo-02-sA-A",
+  "nombre": "Grafo 2 · s(A) y A (piso inferior sin completar)",
+  "grupo": "Grafo del deseo",
+  "mono": true,
+  "ancho": 1822,
+  "alto": 1403
+ },
+ {
+  "id": "grafo-03-che-vuoi",
+  "nombre": "Grafo 3 · Che vuoi?",
+  "grupo": "Grafo del deseo",
+  "mono": true,
+  "ancho": 1217,
+  "alto": 1834
+ },
+ {
+  "id": "grafo-04-completo",
+  "nombre": "Grafo 4 · Grafo completo del deseo (S(Ⱥ), S◇D, Φ)",
+  "grupo": "Grafo del deseo",
+  "mono": true,
+  "ancho": 1712,
+  "alto": 1970
+ },
+ {
+  "id": "grafo-completo-variante-X",
+  "nombre": "Grafo del deseo · variante con X y ($◊D)",
+  "grupo": "Grafo del deseo",
+  "mono": true,
+  "ancho": 1464,
+  "alto": 2000
+ },
+ {
+  "id": "grafo-MA-yo-objeto-a",
+  "nombre": "Grafo M–A · yo/objeto, tiempos I-II-III y 1-2-3 (versión a)",
+  "grupo": "Grafo M–A (yo / objeto)",
+  "mono": true,
+  "ancho": 1791,
+  "alto": 2000
+ },
+ {
+  "id": "grafo-MA-yo-objeto-b",
+  "nombre": "Grafo M–A · yo/objeto (versión b, flecha 3 doble)",
+  "grupo": "Grafo M–A (yo / objeto)",
+  "mono": true,
+  "ancho": 1791,
+  "alto": 2000
+ },
+ {
+  "id": "grafo-MA-yo-objeto-c-arco-interno",
+  "nombre": "Grafo M–A · yo/objeto con arco interno de ida y vuelta",
+  "grupo": "Grafo M–A (yo / objeto)",
+  "mono": true,
+  "ancho": 1794,
+  "alto": 2000
+ },
+ {
+  "id": "grafo-MA-yo-objeto-d-recorridos",
+  "nombre": "Grafo M–A · yo/objeto con recorridos punteados 1-2-3 / I-II-III",
+  "grupo": "Grafo M–A (yo / objeto)",
+  "mono": true,
+  "ancho": 1702,
+  "alto": 2000
+ },
+ {
+  "id": "grafo-greek-doble-piso",
+  "nombre": "Grafo de dos pisos con letras griegas (α β γ δ y primas)",
+  "grupo": "Letras griegas y redes",
+  "mono": true,
+  "ancho": 1355,
+  "alto": 2000
+ },
+ {
+  "id": "grafo-greek-celda",
+  "nombre": "Grafo con letras griegas γ α β β′ δ δ′, Δ, (1), (2)",
+  "grupo": "Letras griegas y redes",
+  "mono": true,
+  "ancho": 1644,
+  "alto": 2000
+ },
+ {
+  "id": "grafo-1-2-2-3-a",
+  "nombre": "Grafo 1-2-2-3 (de Bruijn de 2 símbolos), versión con vértices marcados",
+  "grupo": "Letras griegas y redes",
+  "mono": true,
+  "ancho": 974,
+  "alto": 652
+ },
+ {
+  "id": "grafo-1-2-2-3-b",
+  "nombre": "Grafo 1-2-2-3 (de Bruijn de 2 símbolos), versión de libro",
+  "grupo": "Letras griegas y redes",
+  "mono": true,
+  "ancho": 1352,
+  "alto": 988
+ },
+ {
+  "id": "grafo-de-bruijn-8-vertices-alfa-beta-gamma-delta",
+  "nombre": "Grafo de Bruijn de 8 vértices (000…111) con α β γ δ",
+  "grupo": "Letras griegas y redes",
+  "mono": true,
+  "ancho": 2000,
+  "alto": 1027
+ },
+ {
+  "id": "nudo-borromeo-RSI",
+  "nombre": "Nudo borromeo R-S-I (sin flechas)",
+  "grupo": "Nudo borromeo",
+  "mono": true,
+  "ancho": 2000,
+  "alto": 1884
+ },
+ {
+  "id": "nudo-borromeo-RSI-color",
+  "nombre": "Nudo borromeo R-S-I a color (sin flechas)",
+  "grupo": "Nudo borromeo",
+  "mono": false,
+  "ancho": 2000,
+  "alto": 1899
+ },
+ {
+  "id": "cuadros-omega-O",
+  "nombre": "Cuadros Ω y O (α β γ δ)",
+  "grupo": "Cuadros y fórmulas",
+  "mono": true,
+  "ancho": 1310,
+  "alto": 914
+ },
+ {
+  "id": "cuadros-omega-O-color",
+  "nombre": "Cuadros Ω y O a color (original)",
+  "grupo": "Cuadros y fórmulas",
+  "mono": false,
+  "ancho": 1312,
+  "alto": 915
+ },
+ {
+  "id": "formulas-sexuacion",
+  "nombre": "Fórmulas de la sexuación (∃x ∀x Φx)",
+  "grupo": "Cuadros y fórmulas",
+  "mono": true,
+  "ancho": 1919,
+  "alto": 745
+ },
+ {
+  "id": "topo-botella-de-klein",
+  "nombre": "Botella de Klein + su plano (A→ A← B↑ B↓)",
+  "grupo": "Topología",
+  "mono": true,
+  "ancho": 1124,
+  "alto": 1458
+ },
+ {
+  "id": "topo-cross-cap",
+  "nombre": "Disco con cross-cap + su plano (A→ A← B↓ B↓)",
+  "grupo": "Topología",
+  "mono": true,
+  "ancho": 853,
+  "alto": 2000
+ },
+ {
+  "id": "topo-toro",
+  "nombre": "Toro + su plano (A→ A→ B↓ B↓)",
+  "grupo": "Topología",
+  "mono": true,
+  "ancho": 1144,
+  "alto": 1823
+ },
+ {
+  "id": "topo-esfera",
+  "nombre": "Esfera + su plano (A→ B→ A↓ B↓)",
+  "grupo": "Topología",
+  "mono": true,
+  "ancho": 1094,
+  "alto": 2000
+ },
+ {
+  "id": "topo-cilindro",
+  "nombre": "Cilindro + su plano (A→ A→, lados discontinuos)",
+  "grupo": "Topología",
+  "mono": true,
+  "ancho": 1069,
+  "alto": 1931
+ },
+ {
+  "id": "topo-banda-de-mobius",
+  "nombre": "Banda de Möbius + su plano (A→ A←, lados discontinuos)",
+  "grupo": "Topología",
+  "mono": true,
+  "ancho": 1065,
+  "alto": 1864
+ }
+]
