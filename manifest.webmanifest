@@ -6,7 +6,8 @@
   "lang": "es",
   "start_url": "./editor-mobile.html",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
+  "orientation": "any"
   "background_color": "#4E1A28",
   "theme_color": "#1a1a1a",
   "icons": [
