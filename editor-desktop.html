@@ -4196,6 +4196,7 @@ var FeatMod=(function(){
       Object.keys(TXT).forEach(function(id){ if(TXT[id].some(function(x){ return l===x||l.slice(-x.length)===x&&(l.length-x.length<=2); })) marcar(b,id,lock[id]); });
     });
     try{ document.documentElement.classList.toggle('ft-todo',esAdmin()&&modo.m==='todo'); }catch(e){}
+    try{ var _on=esAdmin()&&modo.m==='todo'; ['notif','explorar'].forEach(function(n){ var p=document.getElementById('tab-'+n); if(!p||!p.classList.contains('prox')) return; [].forEach.call(p.children,function(c){ if(c.classList.contains('prox-msg')) return; if(_on){ c.removeAttribute('inert'); c.removeAttribute('aria-disabled'); } else { c.setAttribute('inert',''); c.setAttribute('aria-disabled','true'); } }); }); }catch(e){}
     tag();
   }
   function sesion(){ var u=null; try{ u=_auth.currentUser; }catch(e){} return '<div class="rec-ay">Sesión: '+(u&&u.email?u.email:'sin iniciar sesión')+(esAdmin()?' · administradora':(u&&u.email?' · no es la cuenta administradora':''))+'</div>'; }
@@ -13277,6 +13278,8 @@ body #esq-bar .ft-lock{filter:none}
 html.ft-todo #grafema-watermark-layer,html.ft-todo body.plan-free #cy-wrap #grafema-watermark-layer{display:none!important}
 /* barra de esquemas y atenuar: oculta por ahora */
 #esq-bar,#esq-sel{display:none!important}
+
+html.ft-todo .tab-pane.prox>:not(.prox-msg){pointer-events:auto;opacity:1;filter:none;user-select:auto}html.ft-todo .prox-msg{display:none!important}html.ft-todo .tab-btn.prox-b{opacity:1}
 /* ===== Pulido: barras flotantes unificadas ===== */
 #mat-bar,#tpl-bar,#img-capa-bar,#fg-vbar,#nudo-bar,#esq-sel{background:rgba(26,25,22,.95)!important;border:1px solid rgba(201,168,76,.45)!important;border-radius:14px!important;box-shadow:0 8px 24px rgba(0,0,0,.4)!important;color:#f1ece0}
 #img-capa-bar,#fg-vbar{border-radius:999px!important}

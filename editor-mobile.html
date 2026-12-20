@@ -1077,6 +1077,8 @@ html.ft-todo #grafema-watermark-layer,html.ft-todo body.plan-free #cy-wrap #graf
 /* barra de esquemas y atenuar: oculta por ahora */
 #esq-bar,#esq-sel{display:none!important}
 
+html.ft-todo .tab-pane.prox>:not(.prox-msg){pointer-events:auto;opacity:1;filter:none;user-select:auto}html.ft-todo .prox-msg{display:none!important}html.ft-todo .tab-btn.prox-b{opacity:1}
+
 /* ===== Mis grafos: F (fichero) e I (pila) ===== */
 #misgrafos-modal.mg2on{overflow:hidden}
 #misgrafos-modal.mg2on .mg-wrap{display:none}
@@ -1171,6 +1173,149 @@ html.ft-todo #grafema-watermark-layer,html.ft-todo body.plan-free #cy-wrap #graf
 #mg2.mgI .mg2-box{background:#c9a84c;color:#141414;opacity:.35}
 #mg2.mgI .mg2-chk input:checked+.mg2-box{opacity:1}
 #mg2.mgI .mg2-cz{color:#b5b9c6}
+
+/* ===== Perfil (estilo fichero) y pantalla «Publicar y compartir» ===== */
+#tab-perfil{background:#ece3cc}
+#tab-perfil .pane-header{background:#ece3cc;border-bottom:1.5px solid #2b2418}
+#tab-perfil .pane-title{font-size:30px;line-height:1;color:#2b2418;letter-spacing:0}
+#tab-perfil .pane-subtitle{margin-top:5px;font:500 10.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#6b5f45}
+#tab-perfil .pane-action-btn{background:#2b2418;color:#ece3cc;border-radius:4px;font-weight:600;letter-spacing:.03em;border:1.5px solid #2b2418}
+#tab-perfil .feed-scroll{background:#ece3cc;padding-top:14px}
+#tab-perfil .perfil-portada{border:1.5px solid #2b2418;border-radius:4px;margin:0 16px}
+#tab-perfil .profile-card{position:relative;background:#fbf7ea;border:1.5px solid #2b2418;border-radius:4px;box-shadow:4px 4px 0 #2b2418;margin:6px 18px 18px;padding:18px 16px}
+#tab-perfil .profile-avatar{width:60px;height:60px;border-radius:4px;background:#2b2418;color:#ece3cc;font-size:24px;transform:rotate(-3deg);border:2px solid #8a2b1f}
+#tab-perfil .profile-info h3{font-size:22px;color:#2b2418}
+#tab-perfil .profile-info .email{font:400 11px ui-monospace,Menlo,Consolas,monospace;color:#6b5f45;margin-top:2px}
+#tab-perfil .perfil-link{color:#7a5c12;font-family:ui-monospace,Menlo,monospace}
+#tab-perfil .profile-info>button{background:transparent!important;border:1.5px dashed #6b5f45!important;color:#4d432d!important;border-radius:3px!important;font-weight:600}
+#tab-perfil .profile-info>div[style*="color:#666"]{color:#4d432d!important}
+#tab-perfil .profile-stats{background:#fbf7ea;border:1.5px solid #2b2418;border-radius:4px;box-shadow:3px 3px 0 #2b2418;margin:0 18px 20px}
+#tab-perfil .profile-stat{border-right:1px dashed #9b8e6e;padding:12px 4px}
+#tab-perfil .profile-stat .num{font:500 20px ui-monospace,Menlo,Consolas,monospace;color:#2b2418}
+#tab-perfil .profile-stat .lbl{font:400 9.5px ui-monospace,Menlo,monospace;color:#6b5f45;letter-spacing:.05em}
+#tab-perfil .profile-section-title{margin:6px 18px 10px;padding:0 0 6px;border-bottom:1.5px solid #2b2418;font:500 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:#2b2418;align-items:center}
+#tab-perfil .profile-section-title button{background:#2b2418!important;color:#ece3cc!important;border-radius:3px!important;font-family:Inter,sans-serif!important;font-weight:600;letter-spacing:.04em!important}
+#tab-perfil .my-pub-card{background:#fbf7ea;border:1.5px solid #2b2418;border-radius:3px;box-shadow:none;margin:0 18px 10px}
+#tab-perfil .my-pub-thumb{border:1.5px solid #2b2418;border-radius:3px;background:#2b2418}
+#tab-perfil .my-pub-info h4{font-size:16px;color:#2b2418}
+#tab-perfil .my-pub-info .meta{font:400 10.5px ui-monospace,Menlo,monospace;color:#6b5f45}
+#tab-perfil .my-pub-actions button{background:transparent;border:1.5px solid #2b2418;border-radius:3px;color:#2b2418}
+#tab-perfil .my-pub-actions button.danger{color:#8a2b1f;border-color:#8a2b1f}
+#tab-perfil .no-content{color:#5a4f38;border:1.5px dashed #9b8e6e;border-radius:4px;margin:0 18px 14px;padding:26px 16px}
+#tab-perfil .no-content .es-sub{color:#6b5f45}
+#tab-perfil .logged-out-cta{background:#fbf7ea;border:1.5px solid #2b2418;border-radius:4px;box-shadow:4px 4px 0 #2b2418;margin:6px 18px 20px}
+#tab-perfil .logged-out-cta p{color:#2b2418}
+#tab-perfil .logged-out-cta button{background:#2b2418;color:#ece3cc;border-radius:4px;font-weight:600}
+#tab-perfil .grafema-credito{color:#6b5f45}
+/* Publicar y compartir: pantalla propia */
+#pubcomp-modal{background:#ece3cc;align-items:stretch;z-index:860}
+.pcf{width:100%;height:100%;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));color:#2b2418;font-family:Inter,system-ui,sans-serif}
+.pcf-top{display:flex;align-items:flex-start;justify-content:space-between}
+.pcf-eb{font:500 10.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#8a2b1f}
+.pcf-h{margin:4px 0 0;font:400 32px/1.05 'IM Fell English',Georgia,serif;color:#2b2418}
+.pcf-x{width:44px;height:44px;border:1.5px solid #2b2418;border-radius:12px;background:transparent;color:#2b2418;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.pcf-doc{position:relative;margin-top:20px;padding:14px 16px;background:#fbf7ea;border:1.5px solid #2b2418;border-radius:4px;box-shadow:4px 4px 0 #2b2418}
+.pcf-st{position:absolute;right:12px;top:-11px;transform:rotate(3deg);background:#8a2b1f;color:#fbf7ea;font:500 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;padding:4px 9px;border-radius:2px}
+.pcf-dn{font:400 21px/1.15 'IM Fell English',Georgia,serif;padding-right:50px;word-break:break-word}
+.pcf-dm{font:400 11px ui-monospace,Menlo,monospace;color:#6b5f45;margin-top:4px}
+.pcf-lbl{margin:24px 2px 10px;padding-bottom:6px;border-bottom:1.5px solid #2b2418;font:500 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+.pcf-op{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;text-align:left;margin-bottom:14px;padding:16px 14px;background:#fbf7ea;border:1.5px solid #2b2418;border-radius:4px;color:#2b2418;cursor:pointer;font-family:inherit}
+.pcf-op:active{background:#f1e9d0}
+.pcf-ic{flex:none;width:48px;height:48px;border-radius:4px;background:#2b2418;color:#ece3cc;display:flex;align-items:center;justify-content:center}
+.pcf-bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.pcf-bd b{font:400 21px/1.1 'IM Fell English',Georgia,serif}
+.pcf-bd>span{font-size:12.5px;line-height:1.45;color:#4d432d}
+.pcf-ch{display:flex;flex-wrap:wrap;gap:6px}
+.pcf-ch i{font:400 10.5px ui-monospace,Menlo,monospace;font-style:normal;border:1px dashed #6b5f45;border-radius:10px;padding:2px 8px;color:#4d432d}
+.pcf-go{flex:none;font-size:22px;font-weight:600}
+.pcf-sp{flex:1}
+.pcf-back{height:48px;border:1.5px solid #2b2418;border-radius:4px;background:#2b2418;color:#ece3cc;font:600 14px Inter,sans-serif;cursor:pointer;margin-top:8px}
+#tab-perfil .profile-stat:last-child{border-right:none}
+
+/* ===== Estilo fichero compartido: Explorar, Avisos, Detalle y Configuración ===== */
+:root{--fi-paper:#ece3cc;--fi-card:#fbf7ea;--fi-ink:#2b2418;--fi-mute:#6b5f45;--fi-stamp:#8a2b1f;--fi-line:#9b8e6e;--fi-mono:ui-monospace,Menlo,Consolas,monospace}
+#tab-explorar,#tab-notif,#settings-pane,#detail-pane{background:var(--fi-paper)}
+#tab-explorar .pane-header,#tab-notif .pane-header{background:var(--fi-paper);border-bottom:1.5px solid var(--fi-ink)}
+#tab-explorar .pane-title,#tab-notif .pane-title{font-size:30px;line-height:1;color:var(--fi-ink);letter-spacing:0}
+#tab-explorar .pane-subtitle,#tab-notif .pane-subtitle{margin-top:5px;font:500 10.5px var(--fi-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fi-mute)}
+#tab-notif .pane-action-btn{background:var(--fi-ink);color:var(--fi-paper);border-radius:4px;font-weight:600}
+#tab-explorar .pane-brand{color:var(--fi-ink)}
+#tab-explorar .feed-scroll,#tab-notif .feed-scroll{background:var(--fi-paper);padding-top:14px}
+#tab-explorar .search-wrap,#tab-explorar .tag-chips-row{background:var(--fi-paper)}
+#tab-explorar .search-box{background:var(--fi-card);border:1.5px solid var(--fi-ink);border-radius:4px}
+#tab-explorar .search-box .ico{color:var(--fi-ink)}
+#tab-explorar .search-box input{color:var(--fi-ink)}
+#tab-explorar .search-box input::placeholder{color:var(--fi-mute)}
+#tab-explorar .tag-chip{background:transparent;border:1.5px dashed var(--fi-mute);border-radius:4px;color:var(--fi-ink);font-family:var(--fi-mono);font-size:10.5px}
+#tab-explorar .tag-chip.active{background:var(--fi-ink);color:var(--fi-paper);border:1.5px solid var(--fi-ink)}
+#tab-explorar .feed-toggle{background:transparent;border:1.5px solid var(--fi-ink);border-radius:4px;padding:3px;gap:3px}
+#tab-explorar .feed-toggle button{border-radius:2px;color:var(--fi-ink);font-weight:600;letter-spacing:.03em}
+#tab-explorar .feed-toggle button.active{background:var(--fi-ink);color:var(--fi-paper)}
+.feed-card{background:var(--fi-card);border:1.5px solid var(--fi-ink);border-radius:4px;box-shadow:4px 4px 0 var(--fi-ink);margin:0 4px 20px}
+.feed-thumb{background:var(--fi-card);border-bottom:1.5px solid var(--fi-ink)}
+.feed-card-title{color:var(--fi-ink);font-size:20px}
+.feed-card-author{font:400 11px var(--fi-mono);color:var(--fi-mute)}
+.feed-card-author b{color:var(--fi-stamp);font-weight:500}
+.feed-card-desc{color:#4d432d}
+.feed-actions{border-top:1px dashed var(--fi-line)}
+.feed-act{color:var(--fi-ink);font-family:var(--fi-mono);font-size:11.5px}
+.feed-act.liked,.feed-act.fav{color:var(--fi-stamp)}
+.notif-item{background:var(--fi-card);border:1.5px solid var(--fi-ink);border-radius:3px;box-shadow:none;margin:0 4px 10px}
+.notif-item.unread{background:#fff3d6;border-color:var(--fi-ink)}
+.notif-item.unread::before{background:var(--fi-stamp);border-radius:1px;width:9px;height:9px}
+.notif-icon{border-radius:3px;background:var(--fi-ink);color:var(--fi-paper);border:0}
+.notif-text{color:var(--fi-ink)}
+.notif-text b{color:var(--fi-stamp);font-weight:600}
+.notif-time{font-family:var(--fi-mono);color:var(--fi-mute)}
+/* Detalle */
+#detail-pane .detail-header{background:var(--fi-paper);color:var(--fi-ink);border-bottom:1.5px solid var(--fi-ink)}
+#detail-pane .detail-back{color:var(--fi-ink)}
+#detail-pane .detail-title{font-size:20px;letter-spacing:0}
+#detail-pane .detail-thumb{background:var(--fi-card);border-bottom:1.5px solid var(--fi-ink)}
+#detail-pane .detail-name{color:var(--fi-ink);font-size:24px}
+#detail-pane .detail-author{font-family:var(--fi-mono);color:var(--fi-mute)}
+#detail-pane .detail-author b{color:var(--fi-stamp);font-weight:500}
+#detail-pane .detail-desc{color:#3a3220}
+#detail-pane .detail-act-btn{background:transparent;border:1.5px solid var(--fi-ink);border-radius:3px;color:var(--fi-ink);font-weight:600}
+#detail-pane .detail-act-btn.liked{background:var(--fi-ink);color:var(--fi-paper)}
+#detail-pane .comments-title{font-family:var(--fi-mono);color:var(--fi-ink);border-top:1.5px solid var(--fi-ink)}
+#detail-pane .comment{background:var(--fi-card);border:1.5px solid var(--fi-ink);border-radius:3px;box-shadow:none}
+#detail-pane .comment-author{color:var(--fi-stamp);font-weight:600}
+#detail-pane .comment-text{color:#3a3220}
+#detail-pane .comment-time{font-family:var(--fi-mono);color:var(--fi-mute)}
+#detail-pane .comment-form textarea{background:var(--fi-card);border:1.5px solid var(--fi-ink);border-radius:3px;color:var(--fi-ink)}
+#detail-pane .comment-send{background:var(--fi-ink);color:var(--fi-paper);border-radius:3px;font-weight:600}
+/* Configuración */
+#settings-pane .detail-header{background:var(--fi-paper);color:var(--fi-ink);border-bottom:1.5px solid var(--fi-ink)}
+#settings-pane .detail-back{color:var(--fi-ink)}
+#settings-pane .detail-title{font-size:26px;letter-spacing:0}
+#settings-pane .profile-section-title{margin:18px 18px 10px;padding:0 0 6px;border-bottom:1.5px solid var(--fi-ink);font:500 11px var(--fi-mono);letter-spacing:.1em;color:var(--fi-ink)}
+#settings-pane .profile-section-title[style*="#c66"]{color:var(--fi-stamp)!important;border-bottom-color:var(--fi-stamp)}
+#settings-pane .settings-item{background:var(--fi-card);border:1.5px solid var(--fi-ink);border-radius:3px;width:calc(100% - 36px);margin:0 18px 8px;color:var(--fi-ink)}
+#settings-pane .settings-item:active{background:#f1e9d0}
+#settings-pane .settings-ico{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--fi-ink);color:var(--fi-paper);font-size:18px}
+#settings-pane .settings-item b{color:var(--fi-ink);font-size:16px}
+#settings-pane .settings-sub{font:400 10.5px var(--fi-mono);color:var(--fi-mute)}
+#settings-pane .settings-item.danger{border-color:var(--fi-stamp)}
+#settings-pane .settings-item.danger b{color:var(--fi-stamp)}
+#settings-pane .settings-item.danger .settings-ico{background:var(--fi-stamp)}
+#settings-pane .grafema-credito{color:var(--fi-mute)}
+#settings-pane{background:var(--fi-paper)!important}#settings-pane .detail-scroll,#detail-pane .detail-scroll{background:var(--fi-paper)}
+
+/* ===== Barra inferior por grupos ===== */
+#bar-row1{gap:6px}
+#bar-row1 .bar-gs{margin-left:12px;position:relative}
+#bar-row1 .bar-gs::before{content:'';position:absolute;left:-9px;top:12%;height:76%;width:1px;background:#cfcbc0}
+#bar-row1 .bar-crear{width:56px;min-width:56px;min-height:54px;border-color:#c9a84c;background:#fffdf4}
+#bar-row1 .bar-crear .lbl{color:#6b5a1f;font-weight:500}
+#bar-row1 .bar-pub{background:#2b2418;border-color:#2b2418;color:#ece3cc}
+#bar-row1 .bar-pub .lbl{color:#ece3cc}
+#bar-row1 .bar-pub svg{stroke:#ece3cc}
+html[data-ui=grafema] #bar-row1 .bar-crear{background:#fff3df}
+body.modo-aplicar #btn-simb-apl{display:none!important}
+.bib-item.bib-nudo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;background:#fbf7ea;border:1.5px solid #2b2418;border-radius:6px;color:#2b2418}
+.bib-item.bib-nudo svg{width:64px;height:64px}
+.bib-item.bib-nudo .bib-t{font-size:12px;font-weight:600}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1631,10 +1776,12 @@ if(document.readyState==='complete')fin();else window.addEventListener('load',fi
               <button class="bar-btn solo-diseno" data-clin="inferior" onclick="addBarra()"><span>—</span><span class="lbl">Barra</span></button>
               <button class="bar-btn solo-diseno" data-clin="inferior" id="btn-vec" onclick="toggleVectorMode()"><span>↗</span><span class="lbl">Vector</span></button>
               <button class="bar-btn" data-clin="both" onclick="addTexto()"><span>T</span><span class="lbl">Texto</span></button>
+              <button class="bar-btn" data-clin="both" id="btn-simb" onclick="abrirChars()" aria-label="Símbolos"><span>Ω</span><span class="lbl">Símbolos</span></button>
               <button class="bar-btn sep" data-clin="both" onclick="abrirHerramientasClinicas('insertar')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em"><rect x="3" y="3" width="18" height="18" rx="3"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span><span class="lbl">Insertar</span></button>
               <button class="bar-btn solo-diseno" data-clin="both" onclick="abrirHerramientasClinicas('plantillas')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-2px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span><span class="lbl">Biblioteca</span></button>
+              <button class="bar-btn solo-diseno" data-clin="both" id="btn-vista" onclick="abrirHerramientasClinicas('vista')" aria-label="Vista"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.1em;height:1.1em"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="lbl">Vista</span></button>
               <button class="bar-btn sep" data-clin="both" id="btn-estilos" onclick="abrirEstilosM()" aria-label="Paletas y estilos"><span><svg style="width:1.2em;height:1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21c-1.5 0-1.5-2 0-3s3-1 3-3"/></svg></span><span class="lbl">Estilos</span></button>
-              <button class="bar-btn" data-clin="both" id="btn-rsi" onclick="agregarNudo()" aria-label="Agregar nudo R·S·I"><span><svg style="width:1.2em;height:1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 3c0 6 12 6 12 12s-12 0-12 6M18 3c0 6-12 6-12 12s12 0 12 6M12 3v18" opacity=".0"/><path d="M5 3c0 5 14 5 14 9s-14 4-14 9"/><path d="M19 3c0 5-14 5-14 9s14 4 14 9" opacity=".7"/></svg></span><span class="lbl">RSI</span></button>
+              <button class="bar-btn oculto-barra" data-clin="both" id="btn-rsi" onclick="agregarNudo()" aria-label="Agregar nudo R·S·I"><span><svg style="width:1.2em;height:1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 3c0 6 12 6 12 12s-12 0-12 6M18 3c0 6-12 6-12 12s12 0 12 6M12 3v18" opacity=".0"/><path d="M5 3c0 5 14 5 14 9s-14 4-14 9"/><path d="M19 3c0 5-14 5-14 9s14 4 14 9" opacity=".7"/></svg></span><span class="lbl">RSI</span></button>
               <button class="bar-btn" data-clin="both" id="btn-asociar" onclick="asociarDesdeGrafo()" aria-label="Asociar a un sector del texto"><span style="font-size:1.15em;line-height:1">⇠</span><span class="lbl">Asociar</span></button>
               <button class="bar-btn oculto-barra" data-clin="inferior" id="btn-area" onclick="ESP.alternarArea()" title="Seleccionar varios elementos arrastrando un recuadro"><span>▭</span><span class="lbl">Área</span></button>
               <!-- Desactivado por ahora (se conserva oculto, no eliminado) -->
@@ -2417,11 +2564,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <!-- MODAL: Publicar y compartir -->
 <div id="pubcomp-modal" class="bsheet-overlay">
-  <div class="bsheet-box">
-    <div class="bsheet-title">Publicar y compartir</div>
-    <button type="button" class="pc-op" onclick="pubCompElegir('publicar')"><span class="pc-t">Publicar en Grafólisis</span><span class="pc-d">Súbelo a Explorar para que otros lo vean: público, solo con enlace o solo para tu institución. Desde la publicación también podrás compartirla.</span></button>
-    <button type="button" class="pc-op" onclick="pubCompElegir('imagen')"><span class="pc-t">Compartir como imagen</span><span class="pc-d">Genera un archivo para enviarlo directo a Instagram u otra app, sin publicarlo aquí.</span></button>
-    <button class="bsheet-close" onclick="document.getElementById('pubcomp-modal').classList.remove('open')">Cerrar</button>
+  <div class="pcf">
+    <div class="pcf-top"><div><div class="pcf-eb">Último paso</div><h2 class="pcf-h">Publicar y compartir</h2></div><button type="button" class="pcf-x" aria-label="Cerrar" onclick="document.getElementById('pubcomp-modal').classList.remove('open')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="pcf-doc"><span class="pcf-st">LISTO</span><div class="pcf-dn" id="pcf-nombre">Sin título</div><div class="pcf-dm">Este es el grafo que se enviará</div></div>
+    <div class="pcf-lbl">Elige cómo llega tu grafo</div>
+    <button type="button" class="pcf-op" onclick="pubCompElegir('publicar')"><span class="pcf-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="pcf-bd"><b>Publicar en Grafólisis</b><span>Súbelo a Explorar para que otros lo vean. Desde la publicación también podrás compartirla.</span><span class="pcf-ch"><i>Público</i><i>Solo con enlace</i><i>Tu institución</i></span></span><span class="pcf-go" aria-hidden="true">→</span></button>
+    <button type="button" class="pcf-op" onclick="pubCompElegir('imagen')"><span class="pcf-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span><span class="pcf-bd"><b>Compartir como imagen</b><span>Genera un archivo para enviarlo directo a Instagram u otra app, sin publicarlo aquí.</span><span class="pcf-ch"><i>Instagram</i><i>Otras apps</i><i>Sin publicar</i></span></span><span class="pcf-go" aria-hidden="true">→</span></button>
+    <div class="pcf-sp"></div>
+    <button type="button" class="pcf-back" onclick="document.getElementById('pubcomp-modal').classList.remove('open')">Volver al grafo</button>
   </div>
 </div>
 
@@ -4261,6 +4411,7 @@ function herramientasClinicasDef(){
   items.push({icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-2px"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>', label:'Modelos', fn:'abrirModelosModal', sub:'Esquemas típicos listos para usar'});
   // Herramientas avanzadas: distinciones más específicas del análisis (opcionales)
   items.push({icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-2px"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>', label:'Imagen / Instagram', fn:'compartirLienzoImagen'});
+  items.push({icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-2px"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>', label:'Capas', fn:'esCapas', sub:'Todos los elementos: orden y bloqueo'});
   items.push({icon:'⟲', label:'Historial ★', fn:'abrirHistorial'});
   items.push({icon:LIST_ICON, label:'Triples RDF', fn:'abrirTriplesModal'});
   items.push({icon:'○', label:'Nodo vacío', fn:'crearNodoVacio'});
@@ -4272,16 +4423,18 @@ function herramientasClinicasDef(){
   if(_modoAplicar) items = items.filter(function(i){ return ['addTexto','abrirChars','abrirTriplesModal','esAlternarArea','esFijarVista'].indexOf(i.fn)>=0; });
   return items;
 }
-window.abrirPublicarCompartir=function(){ document.getElementById('pubcomp-modal').classList.add('open'); };
+window.abrirPublicarCompartir=function(){ try{ var n=document.getElementById('pcf-nombre'); if(n) n.textContent=(typeof _grafoActualNombre!=='undefined'&&_grafoActualNombre)||'Sin título'; }catch(e){} var m=document.getElementById('pubcomp-modal'); m.classList.add('open'); var c=m.querySelector('.pcf'); if(c) c.scrollTop=0; };
 window.pubCompElegir=function(k){
   document.getElementById('pubcomp-modal').classList.remove('open');
   setTimeout(function(){ if(k==='publicar') abrirPublicarModal(); else compartirLienzoImagen(); },60);
 };
 window.esAlternarArea=function(){ ESP.alternarArea(); };
+window.esCapas=function(){ if(window.EdMod) EdMod.capas(); };
 window.esFijarVista=function(){ toggleLockCanvas(); };
 // Hojas desplegables de la barra: «Insertar», «Plantillas» y «Herramientas» (avanzadas).
 var _HOJAS_HERR={
-  insertar:{titulo:'Insertar', secs:[['',['abrirPlantillas','abrirMatriz','agregarNudo','asociarDesdeGrafo','alternar3DTextos','addCasilla','abrirImagenInput','abrirChars','abrirTriplesModal']]]},
+  insertar:{titulo:'Insertar', secs:[['',['abrirMatriz','addCasilla','abrirImagenInput','abrirTriplesModal']]]},
+  vista:{titulo:'Vista', secs:[['',['esCapas','esAlternarArea','esFijarVista','alternar3DTextos']]]},
   plantillas:{titulo:'Biblioteca', secs:[['',['abrirPlantillas','abrirModelosModal','abrirTopoModal']]]},
   avanzadas:{titulo:'Herramientas', secs:[['Selección y vista',['esAlternarArea','esFijarVista']],['Nodos especiales',['crearNodoVacio','crearNodoInterpretativo']],['Análisis y versiones',['abrirTriplesModal','abrirHistorial']]]}
 };
@@ -4749,7 +4902,8 @@ function renderBibliotecaMob(){
   var cont=document.getElementById('bib-grid'), tipo=_bib.tipo;
   var IC_G='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>';
   var IC_T='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-2px"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>';
-  var html='';
+  var html='', _nu='';
+  if(tipo==='topologia'){ _nu='<div class="bib-item bib-nudo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><circle cx="15" cy="9" r="6"/><circle cx="12" cy="15" r="6"/></svg><div class="bib-t">Nudo R·S·I</div><div class="bib-act"><button onclick="bibNudoRSI()">Insertar</button></div></div>'; }
   if(!_bib.lista.length){
     html='<div class="empty-state-mini" style="grid-column:1/-1;padding:24px 14px">'+IC_G+'<div class="es-title">Todavía no hay '+(tipo==='modelos'?'modelos':'figuras')+' en la biblioteca. '+(_uidBib()?'Sube la tuya con «Subir imagen».':'Ingresa para subir tus propias imágenes.')+'</div></div>';
   } else {
@@ -4762,7 +4916,7 @@ function renderBibliotecaMob(){
     }).join('');
     if(_bib.cargando) html+='<div style="grid-column:1/-1;text-align:center;color:#888;font-size:11px;padding:8px">Cargando tus imágenes…</div>';
   }
-  cont.innerHTML=html;
+  cont.innerHTML=_nu+html;
 }
 function bibInsertarMob(i, aplicar){
   var it=_bib.lista[i]; if(!it) return;
@@ -4831,6 +4985,7 @@ async function bibBorrarMob(i){
 window.abrirBibliotecaMob=abrirBibliotecaMob; window.cerrarBibliotecaMob=cerrarBibliotecaMob; window.bibInsertarMob=bibInsertarMob;
 window.bibSubirMob=bibSubirMob; window.bibArchivoMob=bibArchivoMob; window.bibBorrarMob=bibBorrarMob;
 window.abrirModelosModal=function(){ abrirBibliotecaMob('modelos'); };
+window.bibNudoRSI=function(){ if(window.FeatMod&&!FeatMod.abierto('rsi')){ try{ uiToast('El nudo R·S·I se habilita pronto'); }catch(e){} return; } cerrarBibliotecaMob(); setTimeout(function(){ agregarNudo(); },60); };
 
 function showInd(msg){ var e=document.getElementById('indicator'); e.textContent=msg; e.classList.add('show'); clearTimeout(indT); indT=setTimeout(function(){ e.classList.remove('show'); },2000); }
 
@@ -12513,6 +12668,23 @@ var UxMod=(function(){
 
 window.UxMod=UxMod;
 UxMod.init();
+/* ===== Barra inferior: grupos Historial · Crear · Insertar/Biblioteca/Vista · resto ===== */
+var BarMod=(function(){
+  var MAPA=[ ['addNode()',10,'crear',1],['addBarra()',11,'crear'],['toggleVectorMode()',12,'crear'],['addTexto()',13,'crear'],['abrirChars()',14,'crear'],
+    ["abrirHerramientasClinicas('insertar')",20,'lib',1],["abrirHerramientasClinicas('plantillas')",21,'lib'],["abrirHerramientasClinicas('vista')",22,'lib'],
+    ['abrirEstilosM()',23,'lib'],['asociarDesdeGrafo()',30,'otro',1],['abrirPublicarCompartir()',40,'pub',1],['abrirPanel()',41,'otro'] ];
+  function ordenar(){
+    var bt=document.querySelectorAll('#bar-row1 .bar-btn'); if(!bt.length) return;
+    [].forEach.call(bt,function(b){
+      var oc=b.getAttribute('onclick')||'';
+      for(var i=0;i<MAPA.length;i++){ var m=MAPA[i]; if(oc.indexOf(m[0])>=0){ b.style.order=m[1]; b.classList.remove('sep'); b.classList.add('bar-'+m[2]); if(m[3]) b.classList.add('bar-gs'); break; } }
+    });
+  }
+  function init(){ ordenar(); setTimeout(ordenar,900); setInterval(ordenar,2500); }
+  return {init:init,ordenar:ordenar};
+})();
+window.BarMod=BarMod; BarMod.init();
+
 /* ===== Mis grafos: diseño F (Fichero, por defecto) e I (Pila de tarjetas, opcional en Ajustes) ===== */
 var MgMod=(function(){
   var COL=['#4aa59b','#d98a5f','#6fa8dc','#c26d9a','#9bb85a'], VIO='#8f7bd6', ORO='#c9a84c';
@@ -12714,6 +12886,7 @@ var FeatMod=(function(){
       Object.keys(TXT).forEach(function(id){ if(TXT[id].some(function(x){ return l===x||l.slice(-x.length)===x&&(l.length-x.length<=2); })) marcar(b,id,lock[id]); });
     });
     try{ document.documentElement.classList.toggle('ft-todo',esAdmin()&&modo.m==='todo'); }catch(e){}
+    try{ var _on=esAdmin()&&modo.m==='todo'; ['notif','explorar'].forEach(function(n){ var p=document.getElementById('tab-'+n); if(!p||!p.classList.contains('prox')) return; [].forEach.call(p.children,function(c){ if(c.classList.contains('prox-msg')) return; if(_on){ c.removeAttribute('inert'); c.removeAttribute('aria-disabled'); } else { c.setAttribute('inert',''); c.setAttribute('aria-disabled','true'); } }); }); }catch(e){}
     tag();
   }
   function sesion(){ var u=null; try{ u=_auth.currentUser; }catch(e){} return '<div class="rec-ay">Sesión: '+(u&&u.email?u.email:'sin iniciar sesión')+(esAdmin()?' · administradora':(u&&u.email?' · no es la cuenta administradora':''))+'</div>'; }
