@@ -1376,6 +1376,14 @@ body.modo-aplicar #btn-simb-apl{display:none!important}
   #modo-switch{right:78px!important}
   #clin-grafo:has(#bar-row2:not(:empty)) #modo-switch{right:136px!important}
   body:has(#bar-row2:not(:empty)) #ux-dock{right:130px!important}
+  /* Texto: barra de herramientas vertical a la derecha */
+  #clin-texto.active{flex-direction:row}
+  #clin-texto #texto-corpus-wrap{min-width:0}
+  #texto-barra{flex-direction:column;overflow-x:hidden;overflow-y:auto;border-top:0;border-left:1px solid #e2e0da;padding:4px;align-items:center;height:100%;min-height:0;-webkit-overflow-scrolling:touch}
+  #texto-barra .bar-btn{flex:none}
+  #texto-barra .sep{margin-left:0;margin-top:6px}
+  #texto-barra .sep::before{left:20%;top:-5px;width:60%;height:1px}
+  #clin-texto .texto-fab{bottom:14px;right:78px}
   /* login y cuadros centrados: nunca más altos que la pantalla */
   #login-modal{padding:8px!important;align-items:flex-start!important;overflow-y:auto!important}
   .login-box{margin:auto!important;padding:12px 16px!important}
