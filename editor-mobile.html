@@ -6983,7 +6983,7 @@ function mkBtn(icon, lbl, fn, cls){
 var _JER_PRIM={
   'Nodo':   ['AaRenombrar','✎Rellenar','▭Casilla','▭Casilla ✓','⟶Conectar','⟲Bucle','Color'],
   'Texto':  ['AaEditar','✎Rellenar','▭Casilla','−Tamaño','+Tamaño','Color'],
-  'Vector': ['⌇Puntos','➤Puntas','➝Flecha','Color'],
+  'Vector': ['−Largo','+Largo','⌇Puntos','➤Puntas','➝Flecha','Color'],
   'Barra':  ['−Largo','+Largo','−Grosor','+Grosor'],
   'Bucle':  ['AaEtiqueta','−Tamaño','+Tamaño','↔Extremos','Color'],
   'Línea':  ['AaRenombrar','➝Flecha','Color','∿Curvatura','➤Puntas'],
@@ -7290,6 +7290,10 @@ function _actualizarBarraContextoOrig(){
     vecDegLbl.style.cssText='color:#c9a84c;font-size:10px;font-family:Inter,sans-serif;white-space:nowrap;padding:0 2px;align-self:center;min-width:34px;text-align:center';
     vecDegLbl.textContent=Math.round(va)+'°';
     row2.appendChild(mkLbl('Vector:'));
+    row2.appendChild(mkBtn('−','Largo',function(){ vecLargo(selVec,'fin',-14); }));
+    row2.appendChild(mkBtn('+','Largo',function(){ vecLargo(selVec,'fin',14); }));
+    row2.appendChild(mkBtn('−','Largo inicio',function(){ vecLargo(selVec,'ini',-14); }));
+    row2.appendChild(mkBtn('+','Largo inicio',function(){ vecLargo(selVec,'ini',14); }));
     row2.appendChild(mkBtn('⌇','Puntos',function(){ trzPanel(); }));
     row2.appendChild(mkBtn('↺','-15°',function(){ rotarVector(-15); }));
     row2.appendChild(mkBtn('↻','+15°',function(){ rotarVector(+15); }));
@@ -7301,8 +7305,6 @@ function _actualizarBarraContextoOrig(){
       var v=selVec, cur=(Math.atan2(v.y2-v.y1,v.x2-v.x1)*180/Math.PI+360)%360;
       rotarVector(a-cur); actualizarBarraContexto();
     });
-    row2.appendChild(mkBtn('−','Largo',function(){ escalerVector(-20); }));
-    row2.appendChild(mkBtn('+','Largo',function(){ escalerVector(+20); }));
     row2.appendChild(mkBtn('→','Uni',function(){ setDirection('uni'); }));
     row2.appendChild(mkBtn('↔','Bi',function(){ setDirection('bi'); }));
     row2.appendChild(mkBtn('—','Sin',function(){ setDirection('none'); }));
@@ -9081,6 +9083,51 @@ setInterval(function(){
   var p=document.getElementById('linea-panel');
   if(!selVec||!selVec.pth||!_panelLinea||_panelLinea.tipo!=='trazo'||!p||p.style.display==='none') trzQuitarDots(); else trzColocar(selVec);
 },150);
+/* ── Alargar / acortar desde la punta final o desde el inicio ── */
+function trzGirar(S){ return S.slice().reverse().map(function(s){ return {a:s.b,c1:s.c2,c2:s.c1,b:s.a}; }); }
+function trzEsRecto(s){
+  var dx=s.b.x-s.a.x, dy=s.b.y-s.a.y, l=Math.hypot(dx,dy)||1;
+  function lejos(p){ return Math.abs((p.x-s.a.x)*dy-(p.y-s.a.y)*dx)/l; }
+  return lejos(s.c1)<0.7&&lejos(s.c2)<0.7;
+}
+function trzCambiarFin(S,d){
+  var s=S[S.length-1];
+  if(d>0){
+    var tx=s.b.x-s.c2.x, ty=s.b.y-s.c2.y; if(Math.hypot(tx,ty)<0.5){ tx=s.b.x-s.a.x; ty=s.b.y-s.a.y; }
+    var l=Math.hypot(tx,ty)||1, n={x:s.b.x+tx/l*d,y:s.b.y+ty/l*d};
+    if(trzEsRecto(s)) S[S.length-1]=trzRecto(s.a,n); else S.push(trzRecto(s.b,n));
+    return;
+  }
+  var falta=-d;
+  while(falta>0.01){
+    s=S[S.length-1];
+    var g={n:3,p:[s.a,s.c1,s.c2,s.b]}, pts=[s.a], cum=[0];
+    for(var i=1;i<=100;i++){ var q=bzPt(g,i/100); cum.push(cum[i-1]+Math.hypot(q.x-pts[i-1].x,q.y-pts[i-1].y)); pts.push(q); }
+    var L=cum[100];
+    if(S.length>1&&L<=falta+1){ S.pop(); falta-=L; continue; }
+    var queda=Math.max(Math.min(L,14),L-falta), k=1; while(k<100&&cum[k]<queda) k++;
+    var t=(k-1+(queda-cum[k-1])/((cum[k]-cum[k-1])||1))/100;
+    if(t<0.999){ var h=bzCortar(g.p,t)[0]; S[S.length-1]={a:h[0],c1:h[1],c2:h[2],b:h[3]}; }
+    break;
+  }
+}
+function vecLargo(v,extremo,d){
+  if(!v) return;
+  if(_fijoMob('vector',v)){ showInd('Elemento con candado: quítalo primero'); return; }
+  if(!v.pth&&vecGeom(v).n===1){
+    var dx=v.x2-v.x1, dy=v.y2-v.y1, l=Math.hypot(dx,dy)||1, nl=Math.max(Math.min(l,14),l+d), ux=dx/l, uy=dy/l;
+    if(extremo==='ini'){ v.x1=v.x2-ux*nl; v.y1=v.y2-uy*nl; } else { v.x2=v.x1+ux*nl; v.y2=v.y1+uy*nl; }
+  } else {
+    trzConvertir(v);
+    var S=trzAbs(v); if(extremo==='ini') S=trzGirar(S);
+    trzCambiarFin(S,d);
+    if(extremo==='ini') S=trzGirar(S);
+    trzPoner(v,S);
+  }
+  actualizarArrowEls(v); snapshot();
+}
+window.vecLargo=vecLargo;
+window.trzConvertir=trzConvertir; window.trzPoner=trzPoner; window.trzArco=trzArco;
 
 /* ===== Plantillas calcadas como piezas editables =====
    Coordenadas medidas sobre cada original llevado a 1000 px de ancho.
@@ -13627,6 +13674,7 @@ var FeatMod=(function(){
       h+='<div class="rec-ay"><b>Modo revisión (solo tu cuenta)</b></div>';
       [['normal','Igual que el resto'],['adelanto','Adelantar fechas'],['todo','Todo desbloqueado']].forEach(function(o){ h+='<label class="rec-ck"><input type="radio" name="ftm" data-ftm="'+o[0]+'"'+(modo.m===o[0]?' checked':'')+'> '+o[1]+'</label>'; });
       h+='<div class="rec-row"><label>Días de ventaja <input type="number" min="0" max="120" data-ftd2="1" value="'+(+modo.d||7)+'" style="width:70px"></label></div>';
+      h+='<div class="rec-row ad-btn"><button type="button" data-adpos="1">Reubicar botones flotantes</button></div>';
     }
     return h;
   }
@@ -19091,6 +19139,90 @@ if(document.fonts&&document.fonts.load){Promise.all(['18px "IM Fell English"','i
   var t=null; function luego(){ clearTimeout(t); t=setTimeout(limpiarCopiados,120); }
   cy.on('add',luego);
   window._aplicarEstiloTemaMobile();
+})();
+</script>
+<style id="ad-css">#ad-barra{position:fixed;z-index:99990;left:50%;top:38%;transform:translateX(-50%);width:min(320px,90vw);box-sizing:border-box;padding:10px;background:#1a1916;color:#f1ece0;border:1px solid #c9a84c;border-radius:2px;font:14px Montserrat,sans-serif;text-align:center}#ad-barra div{display:flex;gap:6px;margin-top:8px}#ad-barra button{flex:1;min-height:40px;background:transparent;color:inherit;border:1px solid #c9a84c;border-radius:2px;font:inherit;font-size:12px}#ad-barra textarea{width:100%;box-sizing:border-box;margin-top:8px;font-size:11px}.ad-mov{outline:2px dashed #e0b73a!important;outline-offset:2px;touch-action:none!important}.ad-mov *{touch-action:none!important}html:not(.ft-todo) .ad-btn{display:none!important}</style>
+<script>
+/* ===== Solo administradora en «Todo desbloqueado»: reubicar los botones flotantes ===== */
+(function(){
+  var K='ad_pos', editando=false, barra=null, arr=null;
+  var FIJOS=[['#esp-zoom','Zoom'],['#grafo-titulo-mini','Título'],['#modo-switch','Diseñar/Aplicar/Lectura'],['#qs-fab','Texto']];
+  var DOCK={foco:'Concentración',laser:'Puntero láser',rect:'Rectángulo',capas:'Capas','dk-grab':'Grabar','dk-apar':'Colores'};
+  function puede(){ try{ return !!(window.FeatMod&&FeatMod.esAdmin()&&FeatMod.modo.m==='todo'); }catch(e){ return false; } }
+  function ori(){ return innerWidth>innerHeight?'h':'v'; }
+  function leer(){ try{ return JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ return {}; } }
+  function guardar(o){ try{ localStorage.setItem(K,JSON.stringify(o)); }catch(e){} }
+  function lista(){
+    var out=[];
+    FIJOS.forEach(function(f){ var e=document.querySelector(f[0]); if(e) out.push({k:f[0].slice(1),n:f[1],e:e}); });
+    [].forEach.call(document.querySelectorAll('#ux-dock button'),function(b){ var k=b.getAttribute('data-d')||b.id; if(k) out.push({k:k,n:DOCK[k]||k,e:b,dock:true}); });
+    return out;
+  }
+  function soltar(e){ if(!e.getAttribute('data-adset')) return; ['position','left','right','top','bottom','margin','transform'].forEach(function(p){ e.style.removeProperty(p); }); e.removeAttribute('data-adset'); }
+  function poner(e,p){
+    function s(k,v){ e.style.setProperty(k,v,'important'); }
+    s('position','fixed'); s('margin','0'); s('transform','none');
+    s(p.x==='r'?'right':'left',p.dx+'px'); s(p.x==='r'?'left':'right','auto');
+    s(p.y==='b'?'bottom':'top',p.dy+'px'); s(p.y==='b'?'top':'bottom','auto');
+    e.setAttribute('data-adset','1');
+  }
+  function aplicar(){
+    var ok=puede(), pos=ok?(leer()[ori()]||{}):{};
+    if(!ok&&editando) terminar();
+    lista().forEach(function(it){ if(arr&&arr.it.e===it.e) return; if(pos[it.k]) poner(it.e,pos[it.k]); else soltar(it.e); it.e.classList.toggle('ad-mov',editando); });
+  }
+  function medir(r,left,top){
+    var W=innerWidth, H=innerHeight, der=left+r.width/2>W/2, aba=top+r.height/2>H/2;
+    return {x:der?'r':'l', dx:Math.round(der?W-left-r.width:left), y:aba?'b':'t', dy:Math.round(aba?H-top-r.height:top)};
+  }
+  function fijar(it){   /* al mover un botón de la columna, los demás se quedan donde están */
+    var o=leer(), p=o[ori()]||(o[ori()]={});
+    lista().forEach(function(x){ if(x.k!==it.k&&!(it.dock&&x.dock)) return; var r=x.e.getBoundingClientRect(); if(r.width&&!p[x.k]) p[x.k]=medir(r,r.left,r.top); });
+    guardar(o); aplicar();
+  }
+  function dentro(t){ if(!t||!t.closest) return null; var l=lista(); for(var i=0;i<l.length;i++) if(l[i].e.contains(t)) return l[i]; return null; }
+  ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchend','mousedown','mouseup','click'].forEach(function(tp){
+    window.addEventListener(tp,function(ev){
+      if(!editando) return;
+      var it=arr?arr.it:dentro(ev.target); if(!it) return;
+      if(tp==='pointerdown'){ fijar(it); var r=it.e.getBoundingClientRect(); arr={it:it,dx:ev.clientX-r.left,dy:ev.clientY-r.top}; }
+      else if(tp==='pointermove'&&arr){ var q=arr.it.e.getBoundingClientRect(), o=leer(), p=o[ori()]||(o[ori()]={});
+        var x=Math.max(0,Math.min(innerWidth-q.width,ev.clientX-arr.dx)), y=Math.max(0,Math.min(innerHeight-q.height,ev.clientY-arr.dy));
+        p[arr.it.k]=medir(q,x,y); guardar(o); poner(arr.it.e,p[arr.it.k]); }
+      else if(tp==='pointerup'||tp==='pointercancel') arr=null;
+      ev.stopImmediatePropagation(); if(ev.cancelable) ev.preventDefault();
+    },{capture:true,passive:false});
+  });
+  function texto(){
+    var o=leer(), n={}; lista().forEach(function(i){ n[i.k]=i.n; });
+    var t='Posiciones ('+innerWidth+'×'+innerHeight+')';
+    ['v','h'].forEach(function(k){ if(!o[k]) return; t+='\n'+(k==='v'?'Vertical':'Horizontal')+':';
+      Object.keys(o[k]).forEach(function(id){ var p=o[k][id]; t+='\n- '+(n[id]||id)+': '+(p.x==='r'?'derecha ':'izquierda ')+p.dx+', '+(p.y==='b'?'abajo ':'arriba ')+p.dy; }); });
+    return t;
+  }
+  function copiar(){
+    var t=texto(), a=barra.querySelector('textarea'); a.value=t; a.style.display='block';
+    function a_mano(){ a.select(); try{ document.execCommand('copy'); }catch(e){} }
+    try{ navigator.clipboard.writeText(t).then(function(){ showInd('Posiciones copiadas'); },a_mano); }catch(e){ a_mano(); }
+  }
+  function terminar(){ editando=false; arr=null; if(barra){ barra.remove(); barra=null; } aplicar(); }
+  function empezar(){
+    if(!puede()) return;
+    var q=document.getElementById('ft-pop'); if(q) q.style.display='none';
+    [].forEach.call(document.querySelectorAll('#ux-aj.open,#ux-aj[style*="flex"]'),function(e){ e.classList.remove('open'); e.style.display='none'; });
+    editando=true;
+    if(!barra){ barra=document.createElement('div'); barra.id='ad-barra';
+      barra.innerHTML='<b style="display:block;touch-action:none;cursor:move">Arrastra los botones flotantes</b><small style="opacity:.7">Este cuadro se mueve desde el título.</small><div><button type="button" data-ad="copiar">Copiar posiciones</button><button type="button" data-ad="reset">Restablecer</button><button type="button" data-ad="listo">Listo</button></div><textarea readonly rows="6" style="display:none"></textarea>';
+      barra.addEventListener('click',function(e){ var a=e.target.getAttribute('data-ad'); if(a==='listo') terminar(); else if(a==='copiar') copiar(); else if(a==='reset'){ var o=leer(); delete o[ori()]; guardar(o); barra.querySelector('textarea').style.display='none'; aplicar(); } });
+      var ti=barra.querySelector('b'), dy=null;
+      ti.addEventListener('pointerdown',function(e){ dy=e.clientY-barra.getBoundingClientRect().top; ti.setPointerCapture(e.pointerId); });
+      ti.addEventListener('pointermove',function(e){ if(dy!==null) barra.style.top=Math.max(0,Math.min(innerHeight-barra.offsetHeight,e.clientY-dy))+'px'; });
+      ti.addEventListener('pointerup',function(){ dy=null; });
+      document.body.appendChild(barra); }
+    aplicar();
+  }
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('[data-adpos]')){ e.preventDefault(); empezar(); } });
+  setInterval(aplicar,600); addEventListener('resize',aplicar);
 })();
 </script>
 </body>
