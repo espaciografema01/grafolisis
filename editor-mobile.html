@@ -1410,18 +1410,14 @@ body:has(.bsheet-overlay.open) #ux-dock,body:has(#side-panel.open) #ux-dock{disp
 /* orden de los flotantes: estilos / seleccionar / capas … y pantalla completa abajo */
 #ux-dock{gap:14px!important}
 #ux-dock>button{order:4}
-#ux-dock>#dk-apar{order:1}
 #ux-dock>[data-d="rect"]{order:2}
 #ux-dock>[data-d="capas"]{order:3}
 #ux-dock>[data-d="foco"]{order:9}
 /* «Texto» nunca queda tapado por la barra cuando crece */
 @media (orientation:portrait){ html body #qs-fab,html body #es-fab,html body #nd-fab,html body #as-fab{bottom:calc(var(--pant-bb,124px) + 14px)!important} }
-/* vertical con las pestañas de arriba ocultas: título y modos bajan junto a la barra de herramientas */
+/* vertical con las pestañas de arriba ocultas: título y modos siguen arriba, bajo el tirador */
 @media (orientation:portrait){
-  html.pant-sin-top body #grafo-titulo-mini{top:auto!important;bottom:calc(var(--pant-bb,124px) - var(--pant-th,59px) + 10px)!important;left:10px;max-width:calc(100% - 250px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  html.pant-sin-top body #modo-switch{top:auto!important;bottom:calc(var(--pant-bb,124px) - var(--pant-th,59px) + 8px)!important}
-  html.pant-sin-top body #esp-zoom{bottom:64px!important}
-  html.pant-sin-top body #qs-fab,html.pant-sin-top body #es-fab,html.pant-sin-top body #nd-fab,html.pant-sin-top body #as-fab{bottom:calc(var(--pant-bb,124px) + 64px)!important}
+  html.pant-sin-top body #grafo-titulo-mini,html.pant-sin-top body #modo-switch{margin-top:16px}
 }
 @media (orientation:landscape) and (max-height:520px){
   /* sin franja a la izquierda: el lienzo llega hasta el borde */
@@ -1766,7 +1762,9 @@ html[data-ui] body #bar-row1 .bar-pin{align-self:stretch;align-items:center;left
 </style>
 <style id="panel-css">
 html[data-th] body #apariencia-modal.bsheet-overlay{background:transparent}
-html[data-th] body #apariencia-modal>*{max-height:52vh;overflow-y:auto;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+html[data-th] body #apariencia-modal>.bsheet-box{max-height:60vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+#ap-cuerpo{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+html[data-th] body #apariencia-modal .bsheet-close{flex:none;margin-top:8px;min-height:44px;background:var(--g-ch,#2a2a28);color:var(--g-on,#f1ece0);border:1px solid var(--g-ac,#c9a84c);font-weight:600}
 .ap-h{font-size:10px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;color:var(--g-ink)}
 #ap-temas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
 #ap-temas button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;background:var(--g-field);border:1px solid var(--g-ln);border-radius:2px;color:var(--g-ink);font:10px/1.2 Montserrat,sans-serif}
@@ -19729,17 +19727,34 @@ if(document.fonts&&document.fonts.load){Promise.all(['18px "IM Fell English"','i
   var set0=window.setApariencia;
   window.setApariencia=function(c,v){ set0(c,v); repintar(); };
   function boton(){
-    var d=document.getElementById('ux-dock'); if(!d||document.getElementById('dk-apar')) return !!d;
+    var d=document.getElementById('ux-dock'); if(!d||document.getElementById('dk-grab')) return !!d;
     var r=document.createElement('button'); r.type='button'; r.id='dk-grab'; r.title='Grabar'; r.setAttribute('aria-label','Grabar el recorrido del grafo');
     r.innerHTML='<i></i><span>Grabar</span>';
     r.addEventListener('click',function(e){ e.stopPropagation(); if(window.GrabMod) GrabMod.abrir(); });
     d.appendChild(r);
-    var b=document.createElement('button'); b.type='button'; b.id='dk-apar'; b.title='Colores y fondo'; b.setAttribute('aria-label','Colores y fondo');
-    b.innerHTML='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.300 .2-2.500 1.700-2.500H18a3 3 0 0 0 3-3C21 7.500 17 3 12 3z"/><circle cx="7.500" cy="12" r="1"/><circle cx="10" cy="7.500" r="1"/><circle cx="15" cy="7.800" r="1"/></svg>';
-    b.addEventListener('click',function(e){ e.stopPropagation(); window.abrirApariencia(); });
-    d.appendChild(b); return true;
+    return true;
   }
   var n=0, iv=setInterval(function(){ boton(); if(++n>40) clearInterval(iv); },500);
+
+  /* «Cerrar» siempre a la vista: solo se desplaza el contenido; tocar fuera también cierra */
+  var hoja=m.querySelector('.bsheet-box'), fin=hoja&&hoja.querySelector('.bsheet-close');
+  if(fin){
+    var cuerpo=document.createElement('div'); cuerpo.id='ap-cuerpo';
+    while(hoja.firstChild&&hoja.firstChild!==fin) cuerpo.appendChild(hoja.firstChild);
+    hoja.insertBefore(cuerpo,fin);
+  }
+  var fuera=false;
+  m.addEventListener('pointerdown',function(e){ fuera=e.target===m; });
+  m.addEventListener('click',function(e){ if(fuera&&e.target===m) window.cerrarApariencia(); fuera=false; });
+  /* la entrada vive en «Más» (ya no hay botón sobre el lienzo) */
+  var guias=document.getElementById('sp-guias'), fila=guias&&guias.parentNode;
+  if(fila&&!document.getElementById('sp-apar')){
+    var f=document.createElement('div'); f.className='s-row';
+    var a=document.createElement('button'); a.type='button'; a.className='s-btn full'; a.id='sp-apar';
+    a.innerHTML='Apariencia<small class="s-sub">Colores de la app y fondo del lienzo</small>';
+    a.onclick=function(){ cerrarPanel(); setTimeout(function(){ window.abrirApariencia(); },60); };
+    f.appendChild(a); fila.parentNode.insertBefore(f,fila);
+  }
 
   /* 2. Los colores "de fábrica" copiados a un nodo no son elección de color: siguen al lienzo */
   var TINTAS=['#1a1a1a','#000000','#111111','#555555','#8a8370','#f0ead8','#e8dfc8','#faf8f4'];
@@ -19792,7 +19807,7 @@ if(document.fonts&&document.fonts.load){Promise.all(['18px "IM Fell English"','i
 (function(){
   var K='ad_pos', editando=false, barra=null, arr=null;
   var FIJOS=[['#esp-zoom','Zoom'],['#grafo-titulo-mini','Título'],['#modo-switch','Diseñar/Aplicar/Lectura'],['#qs-fab','Texto']];
-  var DOCK={foco:'Concentración',laser:'Puntero láser',rect:'Rectángulo',capas:'Capas','dk-grab':'Grabar','dk-apar':'Colores'};
+  var DOCK={foco:'Concentración',laser:'Puntero láser',rect:'Rectángulo',capas:'Capas','dk-grab':'Grabar'};
   function puede(){ try{ return !!(window.FeatMod&&FeatMod.esAdmin()&&FeatMod.modo.m==='todo'); }catch(e){ return false; } }
   function ori(){ return innerWidth>innerHeight?'h':'v'; }
   function leer(){ try{ return JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ return {}; } }
@@ -19803,8 +19818,12 @@ if(document.fonts&&document.fonts.load){Promise.all(['18px "IM Fell English"','i
     [].forEach.call(document.querySelectorAll('#ux-dock button'),function(b){ var k=b.getAttribute('data-d')||b.id; if(k) out.push({k:k,n:DOCK[k]||k,e:b,dock:true}); });
     return out;
   }
-  function soltar(e){ if(!e.getAttribute('data-adset')) return; ['position','left','right','top','bottom','margin','transform'].forEach(function(p){ e.style.removeProperty(p); }); e.removeAttribute('data-adset'); }
+  /* al soltar se devuelve el estilo original del elemento (antes se borraba y «Diseñar/Aplicar/Lectura» caía al fondo) */
+  var PROPS=['position','left','right','top','bottom','margin','transform'];
+  function recordar(e){ if(e.getAttribute('data-adset')) return; e.__adprev={}; PROPS.forEach(function(p){ e.__adprev[p]=[e.style.getPropertyValue(p),e.style.getPropertyPriority(p)]; }); }
+  function soltar(e){ if(!e.getAttribute('data-adset')) return; var a=e.__adprev||{}; PROPS.forEach(function(p){ e.style.removeProperty(p); if(a[p]&&a[p][0]) e.style.setProperty(p,a[p][0],a[p][1]); }); e.removeAttribute('data-adset'); }
   function poner(e,p){
+    recordar(e);
     function s(k,v){ e.style.setProperty(k,v,'important'); }
     s('position','fixed'); s('margin','0'); s('transform','none');
     var dx=p.dx, tb=document.getElementById('tab-bar');
